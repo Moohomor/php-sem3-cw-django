@@ -1,0 +1,31 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+/media/
+
+# Экспорт/импорт данных: игнорируем только файлы XLSX в корне репозитория,
+# не затрагивая примеры в docs/ и других каталогах.
+/*.xlsx
+
+# Покрытие и тестовые артефакты
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,10 @@
+Django==5.2.8
+djangorestframework==3.16.1
+django-filter==26.2
+django-simple-history==3.13.0
+django-import-export==4.4.6
+openpyxl==3.1.5
+whitenoise==6.12.0
+gunicorn==27.0.1
+pylint==4.1.5
+pylint-django==2.8.0

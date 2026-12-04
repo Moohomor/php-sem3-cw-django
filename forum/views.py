@@ -9,8 +9,10 @@
 
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
+from rest_framework.decorators import action
 from rest_framework.mixins import CreateModelMixin, DestroyModelMixin, ListModelMixin
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet, ReadOnlyModelViewSet
 
 from forum.filters import TopicFilter
@@ -37,6 +39,61 @@ class TopicViewSet(ReadOnlyModelViewSet):
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_class = TopicFilter
     search_fields = ["title"]
+
+    def get_permissions(self):
+        """Возвращает права доступа в зависимости от действия.
+
+        Создание сообщения через объектное действие ``create-posts``
+        требует аутентификации, чтобы автор сообщения мог быть взят из
+        ``request.user``. Все остальные действия, включая публичный список
+        закреплённых тем и действия только для чтения, используют права,
+        объявленные в ``permission_classes`` (``AllowAny``).
+        """
+
+        if self.action == "create_posts":
+            return [IsAuthenticated()]
+        return [permission() for permission in self.permission_classes]
+
+    @action(detail=False, methods=["get"])
+    def pinned(self, request):
+        """Возвращает постраничный список закреплённых тем.
+
+        Действие публичное: гости и аутентифицированные пользователи
+        получают только темы с флагом ``pinned=True``. Параметры фильтрации
+        из ``filter_queryset`` и поиск сохраняются, порядок записей задаётся
+        мета-классом модели ``Topic`` (по заголовку, затем по
+        идентификатору), а выдача оформляется общей пагинацией DRF.
+        """
+
+        queryset = self.filter_queryset(self.get_queryset()).filter(pinned=True)
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
+
+    @action(detail=True, methods=["post"], url_path="create-posts")
+    def create_posts(self, request, pk=None):
+        """Создаёт сообщение в теме, выбранной по идентификатору из URL.
+
+        Тема берётся из адреса действия и имеет приоритет над полем
+        ``topic`` в теле запроса, поэтому подмена темы клиентом невозможна.
+        Автор сообщения подставляется сервером из ``request.user``. Для
+        проверки используется тот же :class:`PostSerializer`, что и в
+        ``PostViewSet``, поэтому закрытая тема и некорректный текст дают
+        ошибку ``400`` с теми же ключами полей.
+        """
+
+        topic = self.get_object()
+        data = {"topic": topic.pk, "body": request.data.get("body")}
+        serializer = PostSerializer(
+            data=data,
+            context=self.get_serializer_context(),
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner=request.user)
+        return Response(serializer.data, status=201)
 
 
 class PostViewSet(

@@ -7,10 +7,13 @@
 аутентификации и работает только с записями текущего пользователя.
 """
 
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters
 from rest_framework.mixins import CreateModelMixin, DestroyModelMixin, ListModelMixin
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.viewsets import GenericViewSet, ReadOnlyModelViewSet
 
+from forum.filters import TopicFilter
 from forum.models import Post, Topic
 from forum.serializers import PostSerializer, TopicSerializer
 
@@ -21,11 +24,19 @@ class TopicViewSet(ReadOnlyModelViewSet):
     Поддерживаются методы ``list`` и ``retrieve``. Стабильный порядок
     записей задаётся мета-классом модели ``Topic`` (по заголовку, затем по
     идентификатору), а постраничная выдача настраивается глобально.
+
+    Список можно фильтровать через ``django-filter`` набором
+    :class:`forum.filters.TopicFilter` (параметры ``category``, ``pinned``,
+    ``since``, ``moderated`` и ``is_closed``) и искать по заголовку темы
+    через параметр ``search``. Оба механизма комбинируются между собой.
     """
 
     queryset = Topic.objects.select_related("category")
     serializer_class = TopicSerializer
     permission_classes = [AllowAny]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_class = TopicFilter
+    search_fields = ["title"]
 
 
 class PostViewSet(

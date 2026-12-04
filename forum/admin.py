@@ -1,6 +1,7 @@
 """Регистрация моделей форума в административном сайте Django."""
 
 from django.contrib import admin
+from django.db.models import Count
 from django.http import HttpResponse
 from import_export.admin import ExportMixin
 from import_export.formats import base_formats
@@ -15,6 +16,14 @@ class CategoryAdmin(admin.ModelAdmin):
     """Административное представление категорий форума."""
 
     list_display = ("id", "name")
+
+
+class PostInline(admin.TabularInline):
+    """Табличный inline сообщений на странице темы."""
+
+    model = Post
+    extra = 0
+    fields = ("owner", "body")
 
 
 @admin.register(Topic)
@@ -37,8 +46,30 @@ class TopicAdmin(ExportMixin, SimpleHistoryAdmin):
         "pinned",
         "moderated",
         "created_at",
+        "posts_count",
     )
+    search_fields = ("title", "category__name")
+    list_filter = ("category", "is_closed", "pinned", "moderated")
+    fieldsets = (
+        ("Основное", {"fields": ("title", "category")}),
+        ("Состояние", {"fields": ("is_closed", "pinned", "moderated")}),
+        ("Служебное", {"fields": ("created_at",), "classes": ("collapse",)}),
+    )
+    readonly_fields = ("created_at",)
+    inlines = [PostInline]
     actions = ["export_all_topics_xlsx", "export_pinned_topics_xlsx"]
+
+    def get_queryset(self, request):
+        """Возвращает queryset тем с категорией и числом сообщений."""
+        queryset = super().get_queryset(request)
+        return queryset.select_related("category").annotate(
+            posts_total=Count("posts")
+        )
+
+    @admin.display(description="Сообщений", ordering="posts_total")
+    def posts_count(self, obj):
+        """Возвращает количество сообщений в теме."""
+        return getattr(obj, "posts_total", obj.posts.count())
 
     @admin.action(description="Скачать XLSX: все темы")
     def export_all_topics_xlsx(self, request, queryset):

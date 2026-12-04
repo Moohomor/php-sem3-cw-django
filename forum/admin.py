@@ -1,6 +1,7 @@
 """Регистрация моделей форума в административном сайте Django."""
 
 from django.contrib import admin
+from simple_history.admin import SimpleHistoryAdmin
 
 from forum.models import Category, Post, Topic
 
@@ -13,8 +14,13 @@ class CategoryAdmin(admin.ModelAdmin):
 
 
 @admin.register(Topic)
-class TopicAdmin(admin.ModelAdmin):
-    """Административное представление тем форума."""
+class TopicAdmin(SimpleHistoryAdmin):
+    """Административное представление тем форума.
+
+    Наследует ``SimpleHistoryAdmin``, поэтому для каждой темы на странице
+    административного сайта доступен журнал изменений (``history``),
+    сформированный при django-simple-history.
+    """
 
     list_display = (
         "id",

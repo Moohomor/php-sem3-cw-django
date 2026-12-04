@@ -6,6 +6,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from simple_history.models import HistoricalRecords
 
 
 class Category(models.Model):
@@ -30,7 +31,15 @@ class Category(models.Model):
 
 
 class Topic(models.Model):
-    """Тема обсуждения внутри категории форума."""
+    """Тема обсуждения внутри категории форума.
+
+    Для темы включена историчность (``django-simple-history``): каждое
+    создание и изменение сохраняется в отдельной исторической таблице и
+    доступно через менеджер ``Topic.history``. Пользователь, выполнивший
+    изменение, атрибутируется через ``_history_user``.
+    """
+
+    history = HistoricalRecords()
 
     title = models.CharField(
         max_length=200,

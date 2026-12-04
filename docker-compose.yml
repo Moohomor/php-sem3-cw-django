@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DJANGO_DB_PATH: /app/data/db.sqlite3
+    volumes:
+      - forum_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  forum_data:

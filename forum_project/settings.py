@@ -18,17 +18,25 @@ def _env_bool(name: str, default: bool = False) -> bool:
     """Читает логическое значение из окружения.
 
     Значения ``1``, ``true``, ``yes`` и ``on`` (без учёта регистра)
-    трактуются как истина, остальные — как ложь.
+    трактуются как истина, остальные — как ложь. Для удобства контейнеров
+    поддерживается префикс ``DJANGO_`` (он имеет приоритет).
     """
-    raw = os.environ.get(name)
+    raw = os.environ.get(f"DJANGO_{name}")
+    if raw is None:
+        raw = os.environ.get(name)
     if raw is None:
         return default
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
 def _env_list(name: str, default: str) -> list[str]:
-    """Читает список строк из окружения, разделённый запятыми."""
-    raw = os.environ.get(name, default)
+    """Читает список строк из окружения, разделённый запятыми.
+
+    Сначала проверяется имя с префиксом ``DJANGO_``, затем без него.
+    """
+    raw = os.environ.get(f"DJANGO_{name}")
+    if raw is None:
+        raw = os.environ.get(name, default)
     return [item.strip() for item in raw.split(",") if item.strip()]
 
 

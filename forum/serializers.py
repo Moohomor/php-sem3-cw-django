@@ -7,7 +7,7 @@
 
 from rest_framework import serializers
 
-from forum.models import Topic
+from forum.models import Post, Topic
 
 
 class TopicSerializer(serializers.ModelSerializer):
@@ -38,3 +38,51 @@ class TopicSerializer(serializers.ModelSerializer):
             "moderated",
         )
         read_only_fields = fields
+
+
+class PostSerializer(serializers.ModelSerializer):
+    """Сериализатор сообщения форума для личного API.
+
+    Автор сообщения определяется на сервере по ``request.user`` и не может
+    быть подменён клиентом, поэтому поле ``owner`` доступно только для
+    чтения. Поля ``topic`` и ``body`` доступны для записи при создании
+    сообщения. Дополнительно отдаются производные поля ``topic_title`` и
+    ``owner_username`` для удобства отображения.
+    """
+
+    topic_title = serializers.CharField(
+        source="topic.title",
+        read_only=True,
+    )
+    owner_username = serializers.CharField(
+        source="owner.username",
+        read_only=True,
+    )
+
+    class Meta:
+        """Метаданные сериализатора сообщения."""
+
+        model = Post
+        fields = (
+            "id",
+            "topic",
+            "topic_title",
+            "owner",
+            "owner_username",
+            "body",
+        )
+        read_only_fields = ("id", "owner", "topic_title", "owner_username")
+
+    def validate_topic(self, value):
+        """Запрещает отправку сообщений в закрытую тему.
+
+        Проверяет флаг ``is_closed`` у выбранной темы и при необходимости
+        возбуждает ошибку валидации, которая в ответе API будет привязана
+        к ключу ``topic``.
+        """
+
+        if value.is_closed:
+            raise serializers.ValidationError(
+                "Тема закрыта: новые сообщения запрещены."
+            )
+        return value

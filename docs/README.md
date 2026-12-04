@@ -29,6 +29,9 @@
 
 Дополнительные артефакты:
 
+- [Скриншоты живой проверки](screenshots/README.md) — каталог API,
+  админка, форма темы, история изменений, экспорт и вход DRF.
+
 - [Примеры XLSX](examples/README.md) — реальные выгрузки тем
   (`topics_all.xlsx`, `topics_pinned.xlsx`) и описание колонок.
 - [pydoc HTML](pydoc/index.html) — авто-документация по модулям.

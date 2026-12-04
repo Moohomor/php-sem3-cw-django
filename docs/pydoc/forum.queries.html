@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module forum.queries</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="forum.html" class="white">forum</a>.queries</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/user/php-sem3-cw-django/forum/queries.py">/home/user/php-sem3-cw-django/forum/queries.py</a></td></tr></table>
+    <p><span class="code">Запросы&nbsp;к&nbsp;темам&nbsp;форума&nbsp;с&nbsp;явной&nbsp;логикой&nbsp;Q-объектов.<br>
+&nbsp;<br>
+Каждый&nbsp;запрос&nbsp;строится&nbsp;через&nbsp;операторы&nbsp;объединения&nbsp;``|``,&nbsp;пересечения&nbsp;``&amp;``<br>
+и&nbsp;отрицания&nbsp;``~``;&nbsp;скобки&nbsp;задают&nbsp;порядок&nbsp;вычисления&nbsp;условий.&nbsp;Например,<br>
+``pinned_or_recent_open_topics``&nbsp;выбирает&nbsp;закреплённые&nbsp;или&nbsp;созданные&nbsp;с<br>
+указанной&nbsp;даты&nbsp;открытые&nbsp;темы&nbsp;нужной&nbsp;категории.</span></p>
+<p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-pinned_or_open_moderated_topics"><strong>pinned_or_open_moderated_topics</strong></a>(category_id)</dt><dd><span class="code">Закреплённые&nbsp;или&nbsp;открытые&nbsp;прошедшие&nbsp;модерацию&nbsp;темы&nbsp;категории.</span></dd></dl>
+ <dl><dt><a name="-pinned_or_recent_open_topics"><strong>pinned_or_recent_open_topics</strong></a>(category_id, since_date)</dt><dd><span class="code">Закреплённые&nbsp;или&nbsp;созданные&nbsp;с&nbsp;since_date&nbsp;темы&nbsp;категории,&nbsp;кроме&nbsp;закрытых.</span></dd></dl>
+</td></tr></table>
+</body></html>

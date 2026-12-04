@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>API-документация проекта «Онлайн-форум» (pydoc)</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         max-width: 760px; margin: 2rem auto; padding: 0 1rem;
+         line-height: 1.55; color: #1f2328; }
+  h1 { font-size: 1.6rem; }
+  code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  li { margin: .35rem 0; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note { color: #57606a; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>API-документация проекта «Онлайн-форум»</h1>
+<p class="note">
+  Страницы сгенерированы стандартным модулем <code>pydoc</code> командой
+  <code>.venv/bin/python docs/generate_assets.py</code>. Чтобы пересобрать —
+  запустите скрипт из корня проекта.
+</p>
+<ul>
+  <li><a href="forum.html">forum</a> — пакет приложения (обзор).</li>
+  <li><a href="forum.models.html">forum.models</a> — модели
+      <code>Category</code>, <code>Topic</code>, <code>Post</code> и
+      историческая <code>HistoricalTopic</code>.</li>
+  <li><a href="forum.serializers.html">forum.serializers</a> —
+      <code>TopicSerializer</code>, <code>PostSerializer</code> и их
+      валидаторы.</li>
+  <li><a href="forum.views.html">forum.views</a> — <code>TopicViewSet</code>,
+      <code>PostViewSet</code> и действия <code>@action</code>.</li>
+  <li><a href="forum.filters.html">forum.filters</a> — набор фильтров
+      <code>TopicFilter</code>.</li>
+  <li><a href="forum.resources.html">forum.resources</a> — ресурс экспорта
+      <code>TopicExportResource</code>.</li>
+  <li><a href="forum.admin.html">forum.admin</a> — <code>TopicAdmin</code>,
+      <code>CategoryAdmin</code>, <code>PostAdmin</code>,
+      <code>PostInline</code>.</li>
+  <li><a href="forum.queries.html">forum.queries</a> — две функции с
+      <code>Q</code>-объектами.</li>
+  <li><a href="forum_project.settings.html">forum_project.settings</a> —
+      настройки проекта (переменные окружения, DRF, БД).</li>
+  <li><a href="forum_project.urls.html">forum_project.urls</a> — корневые
+      маршруты (<code>admin/</code>, <code>api/</code>,
+      <code>api-auth/</code>).</li>
+</ul>
+<p><a href="README.md">← к индексу документации</a></p>
+</body>
+</html>

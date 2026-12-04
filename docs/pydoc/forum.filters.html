@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module forum.filters</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="forum.html" class="white">forum</a>.filters</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/user/php-sem3-cw-django/forum/filters.py">/home/user/php-sem3-cw-django/forum/filters.py</a></td></tr></table>
+    <p><span class="code">Фильтры&nbsp;каталога&nbsp;тем&nbsp;для&nbsp;REST&nbsp;API&nbsp;приложения&nbsp;``forum``.<br>
+&nbsp;<br>
+Модуль&nbsp;определяет&nbsp;набор&nbsp;фильтров&nbsp;``django-filter``&nbsp;для&nbsp;спискового<br>
+эндпоинта&nbsp;тем&nbsp;``GET&nbsp;/api/topics/``.&nbsp;Каждый&nbsp;фильтр&nbsp;соответствует&nbsp;одному<br>
+параметру&nbsp;строки&nbsp;запроса&nbsp;и&nbsp;применяется&nbsp;независимо&nbsp;от&nbsp;остальных,&nbsp;поэтому<br>
+несколько&nbsp;параметров&nbsp;можно&nbsp;комбинировать&nbsp;(результат&nbsp;пересекается).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="django_filters.html">django_filters</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="django_filters.filterset.html#FilterSet">django_filters.filterset.FilterSet</a>(<a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.filters.html#TopicFilter">TopicFilter</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TopicFilter">class <strong>TopicFilter</strong></a>(<a href="django_filters.filterset.html#FilterSet">django_filters.filterset.FilterSet</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TopicFilter">TopicFilter</a>(data=None,&nbsp;queryset=None,&nbsp;*,&nbsp;request=None,&nbsp;prefix=None)<br>
+&nbsp;<br>
+Набор&nbsp;фильтров&nbsp;каталога&nbsp;тем.<br>
+&nbsp;<br>
+Поддерживаются&nbsp;следующие&nbsp;параметры&nbsp;строки&nbsp;запроса:<br>
+&nbsp;<br>
+*&nbsp;``category``&nbsp;—&nbsp;идентификатор&nbsp;категории.&nbsp;В&nbsp;выборку&nbsp;попадают&nbsp;все&nbsp;темы<br>
+&nbsp;&nbsp;этой&nbsp;категории,&nbsp;включая&nbsp;закрытые:&nbsp;фильтр&nbsp;не&nbsp;накладывает&nbsp;ограничений<br>
+&nbsp;&nbsp;на&nbsp;признак&nbsp;``is_closed``;<br>
+*&nbsp;``pinned``&nbsp;—&nbsp;логический&nbsp;признак&nbsp;закрепления&nbsp;темы;<br>
+*&nbsp;``since``&nbsp;—&nbsp;дата&nbsp;создания&nbsp;в&nbsp;формате&nbsp;``ГГГГ-ММ-ДД``.&nbsp;Возвращаются<br>
+&nbsp;&nbsp;темы,&nbsp;созданные&nbsp;в&nbsp;этот&nbsp;день&nbsp;или&nbsp;позже&nbsp;(сравнение&nbsp;по&nbsp;дате,&nbsp;включительно);<br>
+*&nbsp;``moderated``&nbsp;—&nbsp;логический&nbsp;признак&nbsp;модерации&nbsp;темы;<br>
+*&nbsp;``is_closed``&nbsp;—&nbsp;логический&nbsp;признак&nbsp;закрытия&nbsp;темы.<br>
+&nbsp;<br>
+Пустое&nbsp;значение&nbsp;параметра&nbsp;не&nbsp;применяет&nbsp;соответствующий&nbsp;фильтр,&nbsp;а&nbsp;при<br>
+отсутствии&nbsp;совпадений&nbsp;возвращается&nbsp;пустая&nbsp;страница.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="forum.filters.html#TopicFilter">TopicFilter</a></dd>
+<dd><a href="django_filters.filterset.html#FilterSet">django_filters.filterset.FilterSet</a></dd>
+<dd><a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>Meta</strong> = &lt;class 'forum.filters.TopicFilter.Meta'&gt;<dd><span class="code">Метаданные&nbsp;набора&nbsp;фильтров.<br>
+&nbsp;<br>
+Поля&nbsp;перечислены&nbsp;в&nbsp;порядке&nbsp;документации&nbsp;к&nbsp;параметрам&nbsp;запроса.</span></dl>
+
+<dl><dt><strong>base_filters</strong> = OrderedDict({'category': &lt;django_filters.filters...filters.BooleanFilter object at 0x765c620bde50&gt;})</dl>
+
+<dl><dt><strong>declared_filters</strong> = OrderedDict({'category': &lt;django_filters.filters...filters.BooleanFilter object at 0x765c620bde50&gt;})</dl>
+
+<hr>
+Methods inherited from <a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a>:<br>
+<dl><dt><a name="TopicFilter-__init__"><strong>__init__</strong></a>(self, data=None, queryset=None, *, request=None, prefix=None)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="TopicFilter-filter_queryset"><strong>filter_queryset</strong></a>(self, queryset)</dt><dd><span class="code">Filter&nbsp;the&nbsp;queryset&nbsp;with&nbsp;the&nbsp;underlying&nbsp;form's&nbsp;`cleaned_data`.&nbsp;You&nbsp;must<br>
+call&nbsp;`<a href="#TopicFilter-is_valid">is_valid</a>()`&nbsp;or&nbsp;`errors`&nbsp;before&nbsp;calling&nbsp;this&nbsp;method.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;should&nbsp;be&nbsp;overridden&nbsp;if&nbsp;additional&nbsp;filtering&nbsp;needs&nbsp;to&nbsp;be<br>
+applied&nbsp;to&nbsp;the&nbsp;queryset&nbsp;before&nbsp;it&nbsp;is&nbsp;cached.</span></dd></dl>
+
+<dl><dt><a name="TopicFilter-get_form_class"><strong>get_form_class</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;a&nbsp;django&nbsp;Form&nbsp;suitable&nbsp;of&nbsp;validating&nbsp;the&nbsp;filterset&nbsp;data.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;should&nbsp;be&nbsp;overridden&nbsp;if&nbsp;the&nbsp;form&nbsp;class&nbsp;needs&nbsp;to&nbsp;be<br>
+customized&nbsp;relative&nbsp;to&nbsp;the&nbsp;filterset&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="TopicFilter-is_valid"><strong>is_valid</strong></a>(self)</dt><dd><span class="code">Return&nbsp;True&nbsp;if&nbsp;the&nbsp;underlying&nbsp;form&nbsp;has&nbsp;no&nbsp;errors,&nbsp;or&nbsp;False&nbsp;otherwise.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a>:<br>
+<dl><dt><a name="TopicFilter-filter_for_field"><strong>filter_for_field</strong></a>(field, field_name, lookup_expr=None)</dt></dl>
+
+<dl><dt><a name="TopicFilter-filter_for_lookup"><strong>filter_for_lookup</strong></a>(field, lookup_type)</dt></dl>
+
+<dl><dt><a name="TopicFilter-get_fields"><strong>get_fields</strong></a>()</dt><dd><span class="code">Resolve&nbsp;the&nbsp;'fields'&nbsp;argument&nbsp;that&nbsp;should&nbsp;be&nbsp;used&nbsp;for&nbsp;generating&nbsp;filters&nbsp;on&nbsp;the<br>
+filterset.&nbsp;This&nbsp;is&nbsp;'Meta.fields'&nbsp;sans&nbsp;the&nbsp;fields&nbsp;in&nbsp;'Meta.exclude'.</span></dd></dl>
+
+<dl><dt><a name="TopicFilter-get_filter_name"><strong>get_filter_name</strong></a>(field_name, lookup_expr)</dt><dd><span class="code">Combine&nbsp;a&nbsp;field&nbsp;name&nbsp;and&nbsp;lookup&nbsp;expression&nbsp;into&nbsp;a&nbsp;usable&nbsp;filter&nbsp;name.<br>
+Exact&nbsp;lookups&nbsp;are&nbsp;the&nbsp;implicit&nbsp;default,&nbsp;so&nbsp;"exact"&nbsp;is&nbsp;stripped&nbsp;from&nbsp;the<br>
+end&nbsp;of&nbsp;the&nbsp;filter&nbsp;name.</span></dd></dl>
+
+<dl><dt><a name="TopicFilter-get_filters"><strong>get_filters</strong></a>()</dt><dd><span class="code">Get&nbsp;all&nbsp;filters&nbsp;for&nbsp;the&nbsp;filterset.&nbsp;This&nbsp;is&nbsp;the&nbsp;combination&nbsp;of&nbsp;declared&nbsp;and<br>
+generated&nbsp;filters.</span></dd></dl>
+
+<dl><dt><a name="TopicFilter-handle_unrecognized_field"><strong>handle_unrecognized_field</strong></a>(field_name, message)</dt></dl>
+
+<hr>
+Readonly properties inherited from <a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a>:<br>
+<dl><dt><strong>errors</strong></dt>
+<dd><span class="code">Return&nbsp;an&nbsp;ErrorDict&nbsp;for&nbsp;the&nbsp;data&nbsp;provided&nbsp;for&nbsp;the&nbsp;underlying&nbsp;form.</span></dd>
+</dl>
+<dl><dt><strong>form</strong></dt>
+</dl>
+<dl><dt><strong>qs</strong></dt>
+</dl>
+<hr>
+Data descriptors inherited from <a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="django_filters.filterset.html#BaseFilterSet">django_filters.filterset.BaseFilterSet</a>:<br>
+<dl><dt><strong>FILTER_DEFAULTS</strong> = {&lt;class 'django.db.models.fields.AutoField'&gt;: {'filter_class': &lt;class 'django_filters.filters.NumberFilter'&gt;}, &lt;class 'django.db.models.fields.CharField'&gt;: {'filter_class': &lt;class 'django_filters.filters.CharFilter'&gt;}, &lt;class 'django.db.models.fields.TextField'&gt;: {'filter_class': &lt;class 'django_filters.filters.CharFilter'&gt;}, &lt;class 'django.db.models.fields.BooleanField'&gt;: {'filter_class': &lt;class 'django_filters.filters.BooleanFilter'&gt;}, &lt;class 'django.db.models.fields.DateField'&gt;: {'filter_class': &lt;class 'django_filters.filters.DateFilter'&gt;}, &lt;class 'django.db.models.fields.DateTimeField'&gt;: {'filter_class': &lt;class 'django_filters.filters.DateTimeFilter'&gt;}, &lt;class 'django.db.models.fields.TimeField'&gt;: {'filter_class': &lt;class 'django_filters.filters.TimeFilter'&gt;}, &lt;class 'django.db.models.fields.DurationField'&gt;: {'filter_class': &lt;class 'django_filters.filters.DurationFilter'&gt;}, &lt;class 'django.db.models.fields.DecimalField'&gt;: {'filter_class': &lt;class 'django_filters.filters.NumberFilter'&gt;}, &lt;class 'django.db.models.fields.SmallIntegerField'&gt;: {'filter_class': &lt;class 'django_filters.filters.NumberFilter'&gt;}, ...}</dl>
+
+</td></tr></table></td></tr></table>
+</body></html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module forum.resources</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="forum.html" class="white">forum</a>.resources</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/user/php-sem3-cw-django/forum/resources.py">/home/user/php-sem3-cw-django/forum/resources.py</a></td></tr></table>
+    <p><span class="code">Ресурсы&nbsp;экспорта&nbsp;для&nbsp;приложения&nbsp;forum.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="import_export.fields.html">import_export.fields</a><br>
+</td><td class="multicolumn"><a href="import_export.resources.html">import_export.resources</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="import_export.resources.html#ModelResource">import_export.resources.ModelResource</a>(<a href="import_export.resources.html#Resource">import_export.resources.Resource</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.resources.html#TopicExportResource">TopicExportResource</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TopicExportResource">class <strong>TopicExportResource</strong></a>(<a href="import_export.resources.html#ModelResource">import_export.resources.ModelResource</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TopicExportResource">TopicExportResource</a>(**kwargs)<br>
+&nbsp;<br>
+Ресурс&nbsp;экспорта&nbsp;тем&nbsp;форума&nbsp;в&nbsp;django-import-export.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="forum.resources.html#TopicExportResource">TopicExportResource</a></dd>
+<dd><a href="import_export.resources.html#ModelResource">import_export.resources.ModelResource</a></dd>
+<dd><a href="import_export.resources.html#Resource">import_export.resources.Resource</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="TopicExportResource-dehydrate_category_name"><strong>dehydrate_category_name</strong></a>(self, topic)</dt><dd><span class="code">Возвращает&nbsp;название&nbsp;категории&nbsp;темы.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-dehydrate_created_at_human"><strong>dehydrate_created_at_human</strong></a>(self, topic)</dt><dd><span class="code">Возвращает&nbsp;дату&nbsp;создания&nbsp;темы&nbsp;в&nbsp;удобном&nbsp;формате.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-dehydrate_moderated_label"><strong>dehydrate_moderated_label</strong></a>(self, topic)</dt><dd><span class="code">Возвращает&nbsp;признак&nbsp;прохождения&nbsp;модерации&nbsp;по-русски.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-dehydrate_pinned_label"><strong>dehydrate_pinned_label</strong></a>(self, topic)</dt><dd><span class="code">Возвращает&nbsp;признак&nbsp;закрепления&nbsp;темы&nbsp;по-русски.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-dehydrate_status"><strong>dehydrate_status</strong></a>(self, topic)</dt><dd><span class="code">Возвращает&nbsp;статус&nbsp;темы&nbsp;по-русски.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_export_queryset"><strong>get_export_queryset</strong></a>(self, request)</dt><dd><span class="code">Возвращает&nbsp;набор&nbsp;тем&nbsp;для&nbsp;экспорта&nbsp;с&nbsp;учётом&nbsp;области&nbsp;видимости.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>Meta</strong> = &lt;class 'forum.resources.TopicExportResource.Meta'&gt;<dd><span class="code">Метаданные&nbsp;ресурса&nbsp;экспорта.</span></dl>
+
+<dl><dt><strong>fields</strong> = OrderedDict({'id': &lt;import_export.fields.Field: ...label': &lt;import_export.fields.Field: Модерация&gt;})</dl>
+
+<hr>
+Methods inherited from <a href="import_export.resources.html#ModelResource">import_export.resources.ModelResource</a>:<br>
+<dl><dt><a name="TopicExportResource-after_import"><strong>after_import</strong></a>(self, dataset, result, **kwargs)</dt><dd><span class="code">Reset&nbsp;the&nbsp;SQL&nbsp;sequences&nbsp;after&nbsp;new&nbsp;objects&nbsp;are&nbsp;imported</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_queryset"><strong>get_queryset</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;a&nbsp;queryset&nbsp;of&nbsp;all&nbsp;objects&nbsp;for&nbsp;this&nbsp;model.&nbsp;Override&nbsp;this&nbsp;if&nbsp;you<br>
+want&nbsp;to&nbsp;limit&nbsp;the&nbsp;returned&nbsp;queryset.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-init_instance"><strong>init_instance</strong></a>(self, row=None)</dt><dd><span class="code">Initializes&nbsp;a&nbsp;new&nbsp;Django&nbsp;model.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="import_export.resources.html#ModelResource">import_export.resources.ModelResource</a>:<br>
+<dl><dt><a name="TopicExportResource-field_from_django_field"><strong>field_from_django_field</strong></a>(field_name, django_field, readonly)</dt><dd><span class="code">Returns&nbsp;a&nbsp;Resource&nbsp;Field&nbsp;instance&nbsp;for&nbsp;the&nbsp;given&nbsp;Django&nbsp;model&nbsp;field.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_display_name"><strong>get_display_name</strong></a>()</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_fk_widget"><strong>get_fk_widget</strong></a>(field)</dt><dd><span class="code">Prepare&nbsp;widget&nbsp;for&nbsp;fk&nbsp;and&nbsp;o2o&nbsp;fields</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_m2m_widget"><strong>get_m2m_widget</strong></a>(field)</dt><dd><span class="code">Prepare&nbsp;widget&nbsp;for&nbsp;m2m&nbsp;field</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-widget_from_django_field"><strong>widget_from_django_field</strong></a>(f, default=&lt;class 'import_export.widgets.Widget'&gt;)</dt><dd><span class="code">Returns&nbsp;the&nbsp;widget&nbsp;that&nbsp;would&nbsp;likely&nbsp;be&nbsp;associated&nbsp;with&nbsp;each<br>
+Django&nbsp;type.<br>
+&nbsp;<br>
+Includes&nbsp;mapping&nbsp;of&nbsp;Postgres&nbsp;Array&nbsp;field.&nbsp;In&nbsp;the&nbsp;case&nbsp;that<br>
+psycopg2&nbsp;is&nbsp;not&nbsp;installed,&nbsp;we&nbsp;consume&nbsp;the&nbsp;error&nbsp;and&nbsp;process&nbsp;the&nbsp;field<br>
+regardless.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-widget_kwargs_for_field"><strong>widget_kwargs_for_field</strong></a>(field_name, django_field)</dt><dd><span class="code">Returns&nbsp;widget&nbsp;kwargs&nbsp;for&nbsp;given&nbsp;field_name.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="import_export.resources.html#ModelResource">import_export.resources.ModelResource</a>:<br>
+<dl><dt><strong>DEFAULT_RESOURCE_FIELD</strong> = &lt;class 'import_export.fields.Field'&gt;<dd><span class="code">``Field``&nbsp;represents&nbsp;a&nbsp;mapping&nbsp;between&nbsp;an&nbsp;``instance``&nbsp;field&nbsp;and&nbsp;a&nbsp;representation&nbsp;of<br>
+the&nbsp;field's&nbsp;data.<br>
+&nbsp;<br>
+:param&nbsp;attribute:&nbsp;A&nbsp;string&nbsp;of&nbsp;either&nbsp;an&nbsp;instance&nbsp;attribute&nbsp;or&nbsp;callable&nbsp;of<br>
+&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;column_name:&nbsp;An&nbsp;optional&nbsp;column&nbsp;name&nbsp;for&nbsp;the&nbsp;column&nbsp;that&nbsp;represents<br>
+&nbsp;&nbsp;&nbsp;&nbsp;this&nbsp;field&nbsp;in&nbsp;the&nbsp;export.<br>
+&nbsp;<br>
+:param&nbsp;widget:&nbsp;Defines&nbsp;a&nbsp;widget&nbsp;that&nbsp;will&nbsp;be&nbsp;used&nbsp;to&nbsp;represent&nbsp;this<br>
+&nbsp;&nbsp;&nbsp;&nbsp;field's&nbsp;data&nbsp;in&nbsp;the&nbsp;export,&nbsp;or&nbsp;transform&nbsp;the&nbsp;value&nbsp;during&nbsp;import.<br>
+&nbsp;<br>
+:param&nbsp;readonly:&nbsp;A&nbsp;Boolean&nbsp;which&nbsp;defines&nbsp;if&nbsp;this&nbsp;field&nbsp;will&nbsp;be&nbsp;ignored<br>
+&nbsp;&nbsp;&nbsp;&nbsp;during&nbsp;import.<br>
+&nbsp;<br>
+:param&nbsp;default:&nbsp;This&nbsp;value&nbsp;will&nbsp;be&nbsp;returned&nbsp;by<br>
+&nbsp;&nbsp;&nbsp;&nbsp;:meth:`~import_export.fields.Field.clean`&nbsp;if&nbsp;this&nbsp;field's&nbsp;widget&nbsp;returned<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;value&nbsp;defined&nbsp;in&nbsp;:attr:`~import_export.fields.empty_values`.<br>
+&nbsp;<br>
+:param&nbsp;saves_null_values:&nbsp;Controls&nbsp;whether&nbsp;null&nbsp;values&nbsp;are&nbsp;saved&nbsp;on&nbsp;the&nbsp;instance.<br>
+&nbsp;&nbsp;This&nbsp;can&nbsp;be&nbsp;used&nbsp;if&nbsp;the&nbsp;widget&nbsp;returns&nbsp;null,&nbsp;but&nbsp;there&nbsp;is&nbsp;a&nbsp;default&nbsp;instance<br>
+&nbsp;&nbsp;value&nbsp;which&nbsp;should&nbsp;not&nbsp;be&nbsp;overwritten.<br>
+&nbsp;<br>
+:param&nbsp;dehydrate_method:&nbsp;You&nbsp;can&nbsp;provide&nbsp;a&nbsp;`dehydrate_method`&nbsp;as&nbsp;a&nbsp;string&nbsp;to&nbsp;use<br>
+&nbsp;&nbsp;&nbsp;&nbsp;instead&nbsp;of&nbsp;the&nbsp;default&nbsp;`dehydrate_{field_name}`&nbsp;syntax,&nbsp;or&nbsp;you&nbsp;can&nbsp;provide<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;callable&nbsp;that&nbsp;will&nbsp;be&nbsp;executed&nbsp;with&nbsp;the&nbsp;instance&nbsp;as&nbsp;its&nbsp;argument.<br>
+&nbsp;<br>
+:param&nbsp;m2m_add:&nbsp;changes&nbsp;save&nbsp;of&nbsp;this&nbsp;field&nbsp;to&nbsp;add&nbsp;the&nbsp;values,&nbsp;if&nbsp;they&nbsp;do&nbsp;not&nbsp;exist,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;a&nbsp;ManyToMany&nbsp;field&nbsp;instead&nbsp;of&nbsp;setting&nbsp;all&nbsp;values.&nbsp;&nbsp;Only&nbsp;useful&nbsp;if&nbsp;field&nbsp;is<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;ManyToMany&nbsp;field.</span></dl>
+
+<dl><dt><strong>WIDGETS_MAP</strong> = {'AutoField': &lt;class 'import_export.widgets.IntegerWidget'&gt;, 'BigAutoField': &lt;class 'import_export.widgets.IntegerWidget'&gt;, 'BigIntegerField': &lt;class 'import_export.widgets.IntegerWidget'&gt;, 'BooleanField': &lt;class 'import_export.widgets.BooleanWidget'&gt;, 'CharField': &lt;class 'import_export.widgets.CharWidget'&gt;, 'DateField': &lt;class 'import_export.widgets.DateWidget'&gt;, 'DateTimeField': &lt;class 'import_export.widgets.DateTimeWidget'&gt;, 'DecimalField': &lt;class 'import_export.widgets.DecimalWidget'&gt;, 'DurationField': &lt;class 'import_export.widgets.DurationWidget'&gt;, 'FloatField': &lt;class 'import_export.widgets.FloatWidget'&gt;, ...}</dl>
+
+<hr>
+Methods inherited from <a href="import_export.resources.html#Resource">import_export.resources.Resource</a>:<br>
+<dl><dt><a name="TopicExportResource-__init__"><strong>__init__</strong></a>(self, **kwargs)</dt><dd><span class="code">kwargs:<br>
+&nbsp;&nbsp;&nbsp;An&nbsp;optional&nbsp;dict&nbsp;of&nbsp;kwargs.<br>
+&nbsp;&nbsp;&nbsp;Subclasses&nbsp;can&nbsp;use&nbsp;kwargs&nbsp;to&nbsp;pass&nbsp;dynamic&nbsp;values&nbsp;to&nbsp;enhance&nbsp;import&nbsp;/&nbsp;exports.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-after_delete_instance"><strong>after_delete_instance</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-after_export"><strong>after_export</strong></a>(self, queryset, dataset, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;queryset:&nbsp;The&nbsp;queryset&nbsp;for&nbsp;export.<br>
+&nbsp;<br>
+:param&nbsp;dataset:&nbsp;A&nbsp;``tablib.Dataset``.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Metadata&nbsp;which&nbsp;may&nbsp;be&nbsp;associated&nbsp;with&nbsp;the&nbsp;export.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-after_import_instance"><strong>after_import_instance</strong></a>(self, instance, new, row_number=None, **kwargs)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-after_import_row"><strong>after_import_row</strong></a>(self, row, row_result, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;row_result:&nbsp;A&nbsp;``RowResult``&nbsp;instance.<br>
+&nbsp;&nbsp;References&nbsp;the&nbsp;persisted&nbsp;``instance``&nbsp;as&nbsp;an&nbsp;attribute.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-after_init_instance"><strong>after_init_instance</strong></a>(self, instance, new, row, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;new:&nbsp;a&nbsp;boolean&nbsp;flag&nbsp;indicating&nbsp;whether&nbsp;instance&nbsp;is&nbsp;new&nbsp;or&nbsp;existing.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-after_save_instance"><strong>after_save_instance</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-before_delete_instance"><strong>before_delete_instance</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-before_export"><strong>before_export</strong></a>(self, queryset, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;queryset:&nbsp;The&nbsp;queryset&nbsp;for&nbsp;export.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Metadata&nbsp;which&nbsp;may&nbsp;be&nbsp;associated&nbsp;with&nbsp;the&nbsp;export.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-before_import"><strong>before_import</strong></a>(self, dataset, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;dataset:&nbsp;A&nbsp;``tablib.Dataset``.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-before_import_row"><strong>before_import_row</strong></a>(self, row, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-before_save_instance"><strong>before_save_instance</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;add&nbsp;additional&nbsp;logic.&nbsp;Does&nbsp;nothing&nbsp;by&nbsp;default.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-bulk_create"><strong>bulk_create</strong></a>(self, using_transactions, dry_run, raise_errors, batch_size=None, result=None)</dt><dd><span class="code">Creates&nbsp;objects&nbsp;by&nbsp;calling&nbsp;``bulk_create``.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-bulk_delete"><strong>bulk_delete</strong></a>(self, using_transactions, dry_run, raise_errors, result=None)</dt><dd><span class="code">Deletes&nbsp;objects&nbsp;by&nbsp;filtering&nbsp;on&nbsp;a&nbsp;list&nbsp;of&nbsp;instances&nbsp;to&nbsp;be&nbsp;deleted,<br>
+then&nbsp;calling&nbsp;``delete()``&nbsp;on&nbsp;the&nbsp;entire&nbsp;queryset.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-bulk_update"><strong>bulk_update</strong></a>(self, using_transactions, dry_run, raise_errors, batch_size=None, result=None)</dt><dd><span class="code">Updates&nbsp;objects&nbsp;by&nbsp;calling&nbsp;``bulk_update``.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-delete_instance"><strong>delete_instance</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Calls&nbsp;:meth:`instance.delete`&nbsp;as&nbsp;long&nbsp;as&nbsp;``dry_run``&nbsp;is&nbsp;not&nbsp;set.<br>
+If&nbsp;``use_bulk``&nbsp;then&nbsp;instances&nbsp;are&nbsp;appended&nbsp;to&nbsp;a&nbsp;list&nbsp;for&nbsp;bulk&nbsp;import.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-do_instance_save"><strong>do_instance_save</strong></a>(self, instance, is_create)</dt><dd><span class="code">A&nbsp;method&nbsp;specifically&nbsp;to&nbsp;provide&nbsp;a&nbsp;single&nbsp;overridable&nbsp;hook&nbsp;for&nbsp;the&nbsp;instance<br>
+save&nbsp;operation.<br>
+For&nbsp;example,&nbsp;this&nbsp;can&nbsp;be&nbsp;overridden&nbsp;to&nbsp;implement&nbsp;update_or_create().<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;The&nbsp;model&nbsp;instance&nbsp;to&nbsp;be&nbsp;saved.<br>
+:param&nbsp;is_create:&nbsp;A&nbsp;boolean&nbsp;flag&nbsp;to&nbsp;indicate&nbsp;whether&nbsp;this&nbsp;is&nbsp;a&nbsp;new&nbsp;object<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;be&nbsp;created,&nbsp;or&nbsp;an&nbsp;existing&nbsp;object&nbsp;to&nbsp;be&nbsp;updated.<br>
+&nbsp;<br>
+When&nbsp;``is_create``&nbsp;is&nbsp;``True``&nbsp;the&nbsp;instance&nbsp;is&nbsp;saved&nbsp;with<br>
+``force_insert=True``&nbsp;so&nbsp;that&nbsp;a&nbsp;row&nbsp;classified&nbsp;as&nbsp;new&nbsp;can&nbsp;never&nbsp;update&nbsp;an<br>
+existing&nbsp;database&nbsp;row.&nbsp;&nbsp;This&nbsp;can&nbsp;happen&nbsp;when&nbsp;the&nbsp;import&nbsp;supplies&nbsp;a&nbsp;primary<br>
+key&nbsp;which&nbsp;exists&nbsp;in&nbsp;the&nbsp;database&nbsp;but&nbsp;which&nbsp;was&nbsp;not&nbsp;found&nbsp;by&nbsp;the<br>
+:ref:`instance&nbsp;loader&nbsp;&lt;instance-loaders&gt;`,&nbsp;for&nbsp;example&nbsp;because<br>
+:meth:`~import_export.resources.Resource.get_queryset`&nbsp;is&nbsp;filtered.&nbsp;&nbsp;In&nbsp;this<br>
+case&nbsp;an&nbsp;``IntegrityError``&nbsp;is&nbsp;raised&nbsp;and&nbsp;the&nbsp;row&nbsp;is&nbsp;reported&nbsp;as&nbsp;an&nbsp;error.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;model&nbsp;uses&nbsp;multi-table&nbsp;inheritance,&nbsp;the&nbsp;insert&nbsp;is&nbsp;also&nbsp;forced&nbsp;for<br>
+each&nbsp;parent&nbsp;model,&nbsp;so&nbsp;that&nbsp;an&nbsp;existing&nbsp;row&nbsp;of&nbsp;a&nbsp;parent&nbsp;model&nbsp;cannot&nbsp;be<br>
+updated&nbsp;either.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-export"><strong>export</strong></a>(self, queryset=None, **kwargs)</dt><dd><span class="code">Exports&nbsp;a&nbsp;resource.<br>
+&nbsp;<br>
+:param&nbsp;queryset:&nbsp;The&nbsp;queryset&nbsp;for&nbsp;export&nbsp;(optional).<br>
+&nbsp;<br>
+:returns:&nbsp;A&nbsp;``tablib.Dataset``.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-export_field"><strong>export_field</strong></a>(self, field, instance, **kwargs)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-export_resource"><strong>export_resource</strong></a>(self, instance, selected_fields=None, **kwargs)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-filter_export"><strong>filter_export</strong></a>(self, queryset, **kwargs)</dt><dd><span class="code">Override&nbsp;to&nbsp;filter&nbsp;an&nbsp;export&nbsp;queryset.<br>
+&nbsp;<br>
+:param&nbsp;queryset:&nbsp;The&nbsp;queryset&nbsp;for&nbsp;export.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Metadata&nbsp;which&nbsp;may&nbsp;be&nbsp;associated&nbsp;with&nbsp;the&nbsp;export.<br>
+&nbsp;<br>
+:returns:&nbsp;The&nbsp;filtered&nbsp;queryset.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-for_delete"><strong>for_delete</strong></a>(self, row, instance)</dt><dd><span class="code">Returns&nbsp;``True``&nbsp;if&nbsp;``row``&nbsp;importing&nbsp;should&nbsp;delete&nbsp;instance.<br>
+&nbsp;<br>
+Default&nbsp;implementation&nbsp;returns&nbsp;``False``.<br>
+Override&nbsp;this&nbsp;method&nbsp;to&nbsp;handle&nbsp;deletion.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_bulk_update_fields"><strong>get_bulk_update_fields</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;the&nbsp;fields&nbsp;to&nbsp;be&nbsp;included&nbsp;in&nbsp;calls&nbsp;to&nbsp;<a href="#TopicExportResource-bulk_update">bulk_update</a>().<br>
+``import_id_fields``&nbsp;are&nbsp;removed&nbsp;because&nbsp;`id`&nbsp;fields&nbsp;cannot&nbsp;be&nbsp;supplied&nbsp;to<br>
+<a href="#TopicExportResource-bulk_update">bulk_update</a>().</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_chunk_size"><strong>get_chunk_size</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_diff_headers"><strong>get_diff_headers</strong></a>(self)</dt><dd><span class="code">Diff&nbsp;representation&nbsp;headers.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_export_fields"><strong>get_export_fields</strong></a>(self, selected_fields=None)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_export_headers"><strong>get_export_headers</strong></a>(self, selected_fields=None)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_export_order"><strong>get_export_order</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_field_name"><strong>get_field_name</strong></a>(self, field)</dt><dd><span class="code">Returns&nbsp;the&nbsp;field&nbsp;name&nbsp;for&nbsp;a&nbsp;given&nbsp;field.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_fields"><strong>get_fields</strong></a>(self, **kwargs)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_import_fields"><strong>get_import_fields</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_import_id_fields"><strong>get_import_id_fields</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_import_order"><strong>get_import_order</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_instance"><strong>get_instance</strong></a>(self, instance_loader, row)</dt><dd><span class="code">Calls&nbsp;the&nbsp;:doc:`InstanceLoader&nbsp;&lt;api_instance_loaders&gt;`.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_or_init_instance"><strong>get_or_init_instance</strong></a>(self, instance_loader, row)</dt><dd><span class="code">Either&nbsp;fetches&nbsp;an&nbsp;already&nbsp;existing&nbsp;instance&nbsp;or&nbsp;initializes&nbsp;a&nbsp;new&nbsp;one.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_use_transactions"><strong>get_use_transactions</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_user_visible_fields"><strong>get_user_visible_fields</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-handle_import_error"><strong>handle_import_error</strong></a>(self, result, error, raise_errors=False)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-import_data"><strong>import_data</strong></a>(self, dataset, dry_run=False, raise_errors=False, use_transactions=None, collect_failed_rows=False, rollback_on_validation_errors=False, **kwargs)</dt><dd><span class="code">Imports&nbsp;data&nbsp;from&nbsp;``tablib.Dataset``.&nbsp;Refer&nbsp;to&nbsp;:doc:`import_workflow`<br>
+for&nbsp;a&nbsp;more&nbsp;complete&nbsp;description&nbsp;of&nbsp;the&nbsp;whole&nbsp;import&nbsp;process.<br>
+&nbsp;<br>
+:param&nbsp;dataset:&nbsp;A&nbsp;``tablib.Dataset``.<br>
+&nbsp;<br>
+:param&nbsp;raise_errors:&nbsp;Whether&nbsp;errors&nbsp;should&nbsp;be&nbsp;printed&nbsp;to&nbsp;the&nbsp;end&nbsp;user<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;raised&nbsp;regularly.<br>
+&nbsp;<br>
+:param&nbsp;use_transactions:&nbsp;If&nbsp;``True``&nbsp;the&nbsp;import&nbsp;process&nbsp;will&nbsp;be&nbsp;processed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inside&nbsp;a&nbsp;transaction.<br>
+&nbsp;<br>
+:param&nbsp;collect_failed_rows:<br>
+&nbsp;&nbsp;If&nbsp;``True``&nbsp;the&nbsp;import&nbsp;process&nbsp;will&nbsp;create&nbsp;a&nbsp;new&nbsp;dataset&nbsp;object&nbsp;comprising<br>
+&nbsp;&nbsp;failed&nbsp;rows&nbsp;and&nbsp;errors.<br>
+&nbsp;&nbsp;This&nbsp;can&nbsp;be&nbsp;useful&nbsp;for&nbsp;debugging&nbsp;purposes&nbsp;but&nbsp;will&nbsp;cause&nbsp;higher&nbsp;memory&nbsp;usage<br>
+&nbsp;&nbsp;for&nbsp;larger&nbsp;datasets.<br>
+&nbsp;&nbsp;See&nbsp;:attr:`~import_export.results.Result.failed_dataset`.<br>
+&nbsp;<br>
+:param&nbsp;rollback_on_validation_errors:&nbsp;If&nbsp;both&nbsp;``use_transactions``&nbsp;and<br>
+&nbsp;&nbsp;``rollback_on_validation_errors``&nbsp;are&nbsp;set&nbsp;to&nbsp;``True``,&nbsp;the&nbsp;import&nbsp;process&nbsp;will<br>
+&nbsp;&nbsp;be&nbsp;rolled&nbsp;back&nbsp;in&nbsp;case&nbsp;of&nbsp;ValidationError.<br>
+&nbsp;<br>
+:param&nbsp;dry_run:&nbsp;If&nbsp;``dry_run``&nbsp;is&nbsp;set,&nbsp;or&nbsp;an&nbsp;error&nbsp;occurs,&nbsp;if&nbsp;a&nbsp;transaction<br>
+&nbsp;&nbsp;&nbsp;&nbsp;is&nbsp;being&nbsp;used,&nbsp;it&nbsp;will&nbsp;be&nbsp;rolled&nbsp;back.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Metadata&nbsp;which&nbsp;may&nbsp;be&nbsp;associated&nbsp;with&nbsp;the&nbsp;import.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-import_data_inner"><strong>import_data_inner</strong></a>(self, dataset, dry_run, raise_errors, using_transactions, collect_failed_rows, **kwargs)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-import_field"><strong>import_field</strong></a>(self, field, instance, row, is_m2m=False, **kwargs)</dt><dd><span class="code">Handles&nbsp;persistence&nbsp;of&nbsp;the&nbsp;field&nbsp;data.<br>
+&nbsp;<br>
+:param&nbsp;field:&nbsp;A&nbsp;:class:`import_export.fields.Field`&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;is_m2m:&nbsp;A&nbsp;boolean&nbsp;value&nbsp;indicating&nbsp;whether&nbsp;or&nbsp;not&nbsp;this&nbsp;is&nbsp;a<br>
+&nbsp;&nbsp;many-to-many&nbsp;field.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-import_instance"><strong>import_instance</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Traverses&nbsp;every&nbsp;field&nbsp;in&nbsp;this&nbsp;Resource&nbsp;and&nbsp;calls<br>
+:meth:`~import_export.resources.Resource.import_field`.&nbsp;If<br>
+``<a href="#TopicExportResource-import_field">import_field</a>()``&nbsp;results&nbsp;in&nbsp;a&nbsp;``ValueError``&nbsp;being&nbsp;raised&nbsp;for<br>
+one&nbsp;of&nbsp;more&nbsp;fields,&nbsp;those&nbsp;errors&nbsp;are&nbsp;captured&nbsp;and&nbsp;reraised&nbsp;as&nbsp;a&nbsp;single,<br>
+multi-field&nbsp;ValidationError.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-import_obj"><strong>import_obj</strong></a>(self, obj, data, dry_run, **kwargs)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-import_row"><strong>import_row</strong></a>(self, row, instance_loader, **kwargs)</dt><dd><span class="code">Imports&nbsp;data&nbsp;from&nbsp;``tablib.Dataset``.&nbsp;Refer&nbsp;to&nbsp;:doc:`import_workflow`<br>
+for&nbsp;a&nbsp;more&nbsp;complete&nbsp;description&nbsp;of&nbsp;the&nbsp;whole&nbsp;import&nbsp;process.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;of&nbsp;the&nbsp;'row'&nbsp;to&nbsp;import.<br>
+&nbsp;&nbsp;A&nbsp;row&nbsp;is&nbsp;a&nbsp;dict&nbsp;of&nbsp;data&nbsp;fields&nbsp;so&nbsp;can&nbsp;be&nbsp;a&nbsp;csv&nbsp;line,&nbsp;a&nbsp;JSON&nbsp;object,<br>
+&nbsp;&nbsp;a&nbsp;YAML&nbsp;object&nbsp;etc.<br>
+&nbsp;<br>
+:param&nbsp;instance_loader:&nbsp;The&nbsp;instance&nbsp;loader&nbsp;to&nbsp;be&nbsp;used&nbsp;to&nbsp;load&nbsp;the&nbsp;model<br>
+&nbsp;&nbsp;instance&nbsp;associated&nbsp;with&nbsp;the&nbsp;row&nbsp;(if&nbsp;there&nbsp;is&nbsp;one).<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;below.<br>
+&nbsp;<br>
+:Keyword&nbsp;Arguments:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;dry_run&nbsp;(``boolean``)&nbsp;--<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;True&nbsp;value&nbsp;means&nbsp;that&nbsp;no&nbsp;data&nbsp;should&nbsp;be&nbsp;persisted.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;use_transactions&nbsp;(``boolean``)&nbsp;--<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;True&nbsp;value&nbsp;means&nbsp;that&nbsp;transactions&nbsp;will&nbsp;be&nbsp;rolled&nbsp;back.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;row_number&nbsp;&nbsp;(``int``)&nbsp;--<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;index&nbsp;of&nbsp;the&nbsp;row&nbsp;being&nbsp;imported.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-iter_queryset"><strong>iter_queryset</strong></a>(self, queryset)</dt></dl>
+
+<dl><dt><a name="TopicExportResource-save_instance"><strong>save_instance</strong></a>(self, instance, is_create, row, **kwargs)</dt><dd><span class="code">Takes&nbsp;care&nbsp;of&nbsp;saving&nbsp;the&nbsp;object&nbsp;to&nbsp;the&nbsp;database.<br>
+&nbsp;<br>
+Objects&nbsp;can&nbsp;be&nbsp;created&nbsp;in&nbsp;bulk&nbsp;if&nbsp;``use_bulk``&nbsp;is&nbsp;enabled.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;The&nbsp;instance&nbsp;of&nbsp;the&nbsp;object&nbsp;to&nbsp;be&nbsp;persisted.<br>
+&nbsp;<br>
+:param&nbsp;is_create:&nbsp;A&nbsp;boolean&nbsp;flag&nbsp;to&nbsp;indicate&nbsp;whether&nbsp;this&nbsp;is&nbsp;a&nbsp;new&nbsp;object<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;be&nbsp;created,&nbsp;or&nbsp;an&nbsp;existing&nbsp;object&nbsp;to&nbsp;be&nbsp;updated.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;dict&nbsp;representing&nbsp;the&nbsp;import&nbsp;row.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-save_m2m"><strong>save_m2m</strong></a>(self, instance, row, **kwargs)</dt><dd><span class="code">Saves&nbsp;m2m&nbsp;fields.<br>
+&nbsp;<br>
+Model&nbsp;instance&nbsp;need&nbsp;to&nbsp;have&nbsp;a&nbsp;primary&nbsp;key&nbsp;value&nbsp;before<br>
+a&nbsp;many-to-many&nbsp;relationship&nbsp;can&nbsp;be&nbsp;used.<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;existing&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;\**kwargs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;See&nbsp;:meth:`import_row`</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-skip_row"><strong>skip_row</strong></a>(self, instance, original, row, import_validation_errors=None)</dt><dd><span class="code">Returns&nbsp;``True``&nbsp;if&nbsp;``row``&nbsp;importing&nbsp;should&nbsp;be&nbsp;skipped.<br>
+&nbsp;<br>
+Default&nbsp;implementation&nbsp;returns&nbsp;``False``&nbsp;unless&nbsp;skip_unchanged&nbsp;==&nbsp;True<br>
+and&nbsp;skip_diff&nbsp;==&nbsp;False.<br>
+&nbsp;<br>
+If&nbsp;skip_diff&nbsp;is&nbsp;True,&nbsp;then&nbsp;no&nbsp;comparisons&nbsp;can&nbsp;be&nbsp;made&nbsp;because&nbsp;``original``<br>
+will&nbsp;be&nbsp;None.<br>
+&nbsp;<br>
+When&nbsp;left&nbsp;unspecified,&nbsp;skip_diff&nbsp;and&nbsp;skip_unchanged&nbsp;both&nbsp;default&nbsp;to&nbsp;``False``,<br>
+and&nbsp;rows&nbsp;are&nbsp;never&nbsp;skipped.<br>
+&nbsp;<br>
+By&nbsp;default,&nbsp;rows&nbsp;are&nbsp;not&nbsp;skipped&nbsp;if&nbsp;validation&nbsp;errors&nbsp;have&nbsp;been&nbsp;detected<br>
+during&nbsp;import.&nbsp;&nbsp;You&nbsp;can&nbsp;change&nbsp;this&nbsp;behavior&nbsp;and&nbsp;choose&nbsp;to&nbsp;ignore&nbsp;validation<br>
+errors&nbsp;by&nbsp;overriding&nbsp;this&nbsp;method.<br>
+&nbsp;<br>
+Override&nbsp;this&nbsp;method&nbsp;to&nbsp;handle&nbsp;skipping&nbsp;rows&nbsp;meeting&nbsp;certain<br>
+conditions.<br>
+&nbsp;<br>
+Use&nbsp;``super``&nbsp;if&nbsp;you&nbsp;want&nbsp;to&nbsp;preserve&nbsp;default&nbsp;handling&nbsp;while&nbsp;overriding<br>
+::<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;class&nbsp;YourResource(<a href="import_export.resources.html#ModelResource">ModelResource</a>):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;<a href="#TopicExportResource-skip_row">skip_row</a>(self,&nbsp;instance,&nbsp;original,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;row,&nbsp;import_validation_errors=None):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;Add&nbsp;code&nbsp;here<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;super().<a href="#TopicExportResource-skip_row">skip_row</a>(instance,&nbsp;original,&nbsp;row,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;import_validation_errors=import_validation_errors)<br>
+&nbsp;<br>
+:param&nbsp;instance:&nbsp;A&nbsp;new&nbsp;or&nbsp;updated&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;original:&nbsp;The&nbsp;original&nbsp;persisted&nbsp;model&nbsp;instance.<br>
+&nbsp;<br>
+:param&nbsp;row:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;the&nbsp;row&nbsp;to&nbsp;be&nbsp;imported.<br>
+&nbsp;<br>
+:param&nbsp;import_validation_errors:&nbsp;A&nbsp;``dict``&nbsp;containing&nbsp;key&nbsp;/&nbsp;value&nbsp;data&nbsp;for&nbsp;any<br>
+&nbsp;&nbsp;identified&nbsp;validation&nbsp;errors.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-validate_instance"><strong>validate_instance</strong></a>(self, instance, import_validation_errors=None, validate_unique=True)</dt><dd><span class="code">Takes&nbsp;any&nbsp;validation&nbsp;errors&nbsp;that&nbsp;were&nbsp;raised&nbsp;by<br>
+:meth:`~import_export.resources.Resource.import_instance`,&nbsp;and&nbsp;combines&nbsp;them<br>
+with&nbsp;validation&nbsp;errors&nbsp;raised&nbsp;by&nbsp;the&nbsp;instance's&nbsp;``full_clean()``<br>
+method.&nbsp;The&nbsp;combined&nbsp;errors&nbsp;are&nbsp;then&nbsp;re-raised&nbsp;as&nbsp;single,&nbsp;multi-field<br>
+ValidationError.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;``clean_model_instances``&nbsp;option&nbsp;is&nbsp;False,&nbsp;the&nbsp;instances's<br>
+``full_clean()``&nbsp;method&nbsp;is&nbsp;not&nbsp;called,&nbsp;and&nbsp;only&nbsp;the&nbsp;errors&nbsp;raised&nbsp;by<br>
+``<a href="#TopicExportResource-import_instance">import_instance</a>()``&nbsp;are&nbsp;re-raised.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="import_export.resources.html#Resource">import_export.resources.Resource</a>:<br>
+<dl><dt><a name="TopicExportResource-get_db_connection_name"><strong>get_db_connection_name</strong></a>()</dt></dl>
+
+<dl><dt><a name="TopicExportResource-get_diff_class"><strong>get_diff_class</strong></a>()</dt><dd><span class="code">Returns&nbsp;the&nbsp;class&nbsp;used&nbsp;to&nbsp;display&nbsp;the&nbsp;diff&nbsp;for&nbsp;an&nbsp;imported&nbsp;instance.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_error_result_class"><strong>get_error_result_class</strong></a>()</dt><dd><span class="code">Returns&nbsp;the&nbsp;class&nbsp;used&nbsp;to&nbsp;store&nbsp;an&nbsp;error&nbsp;resulting&nbsp;from&nbsp;an&nbsp;import.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_result_class"><strong>get_result_class</strong></a>()</dt><dd><span class="code">Returns&nbsp;the&nbsp;class&nbsp;used&nbsp;to&nbsp;store&nbsp;the&nbsp;result&nbsp;of&nbsp;an&nbsp;import.</span></dd></dl>
+
+<dl><dt><a name="TopicExportResource-get_row_result_class"><strong>get_row_result_class</strong></a>()</dt><dd><span class="code">Returns&nbsp;the&nbsp;class&nbsp;used&nbsp;to&nbsp;store&nbsp;the&nbsp;result&nbsp;of&nbsp;a&nbsp;row&nbsp;import.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="import_export.resources.html#Resource">import_export.resources.Resource</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

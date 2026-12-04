@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module forum.views</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="forum.html" class="white">forum</a>.views</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/user/php-sem3-cw-django/forum/views.py">/home/user/php-sem3-cw-django/forum/views.py</a></td></tr></table>
+    <p><span class="code">Представления&nbsp;REST&nbsp;API&nbsp;приложения&nbsp;``forum``.<br>
+&nbsp;<br>
+Модуль&nbsp;содержит&nbsp;публичные&nbsp;представления&nbsp;DRF&nbsp;для&nbsp;сущностей&nbsp;форума.&nbsp;Каталог<br>
+тем&nbsp;публичный&nbsp;и&nbsp;доступен&nbsp;только&nbsp;для&nbsp;чтения:&nbsp;гости&nbsp;и&nbsp;аутентифицированные<br>
+пользователи&nbsp;могут&nbsp;получать&nbsp;список&nbsp;и&nbsp;детальные&nbsp;записи,&nbsp;но&nbsp;не&nbsp;изменять&nbsp;их.<br>
+Сообщения&nbsp;пользователя&nbsp;вынесены&nbsp;в&nbsp;отдельный&nbsp;личный&nbsp;вьюсет:&nbsp;он&nbsp;требует<br>
+аутентификации&nbsp;и&nbsp;работает&nbsp;только&nbsp;с&nbsp;записями&nbsp;текущего&nbsp;пользователя.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="rest_framework.filters.html">rest_framework.filters</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.views.html#PostViewSet">PostViewSet</a>(<a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>, <a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>, <a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>, <a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>)
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.views.html#PostViewSet">PostViewSet</a>(<a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>, <a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>, <a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>, <a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>)
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.views.html#PostViewSet">PostViewSet</a>(<a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>, <a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>, <a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>, <a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>)
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>(<a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a>, <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.views.html#PostViewSet">PostViewSet</a>(<a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>, <a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>, <a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>, <a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>)
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="rest_framework.viewsets.html#ReadOnlyModelViewSet">rest_framework.viewsets.ReadOnlyModelViewSet</a>(<a href="rest_framework.mixins.html#RetrieveModelMixin">rest_framework.mixins.RetrieveModelMixin</a>, <a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>, <a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="forum.views.html#TopicViewSet">TopicViewSet</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="PostViewSet">class <strong>PostViewSet</strong></a>(<a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>, <a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>, <a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>, <a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#PostViewSet">PostViewSet</a>(**kwargs)<br>
+&nbsp;<br>
+Вьюсет&nbsp;личных&nbsp;сообщений&nbsp;текущего&nbsp;пользователя.<br>
+&nbsp;<br>
+Поддерживаются&nbsp;методы&nbsp;``list``,&nbsp;``create``&nbsp;и&nbsp;``destroy``.&nbsp;Доступ<br>
+открыт&nbsp;только&nbsp;аутентифицированным&nbsp;пользователям.&nbsp;Автор&nbsp;сообщения&nbsp;при<br>
+создании&nbsp;подставляется&nbsp;сервером&nbsp;из&nbsp;``request.user``;&nbsp;выборка&nbsp;и&nbsp;удаление<br>
+ограничены&nbsp;собственными&nbsp;записями,&nbsp;поэтому&nbsp;обращение&nbsp;к&nbsp;чужой&nbsp;записи<br>
+приводит&nbsp;к&nbsp;ответу&nbsp;``404``.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="forum.views.html#PostViewSet">PostViewSet</a></dd>
+<dd><a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a></dd>
+<dd><a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a></dd>
+<dd><a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a></dd>
+<dd><a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a></dd>
+<dd><a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a></dd>
+<dd><a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a></dd>
+<dd><a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a></dd>
+<dd><a href="django.views.generic.base.html#View">django.views.generic.base.View</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="PostViewSet-get_queryset"><strong>get_queryset</strong></a>(self)</dt><dd><span class="code">Возвращает&nbsp;сообщения&nbsp;только&nbsp;текущего&nbsp;пользователя.<br>
+&nbsp;<br>
+Связанные&nbsp;объекты&nbsp;темы&nbsp;и&nbsp;автора&nbsp;подгружаются&nbsp;заранее,&nbsp;чтобы<br>
+избежать&nbsp;дополнительных&nbsp;запросов&nbsp;при&nbsp;сериализации.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-perform_create"><strong>perform_create</strong></a>(self, serializer)</dt><dd><span class="code">Сохраняет&nbsp;сообщение&nbsp;с&nbsp;автором,&nbsp;равным&nbsp;текущему&nbsp;пользователю.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>permission_classes</strong> = [&lt;class 'rest_framework.permissions.IsAuthenticated'&gt;]</dl>
+
+<dl><dt><strong>serializer_class</strong> = &lt;class 'forum.serializers.PostSerializer'&gt;<dd><span class="code">Сериализатор&nbsp;сообщения&nbsp;форума&nbsp;для&nbsp;личного&nbsp;API.<br>
+&nbsp;<br>
+Автор&nbsp;сообщения&nbsp;определяется&nbsp;на&nbsp;сервере&nbsp;по&nbsp;``request.user``&nbsp;и&nbsp;не&nbsp;может<br>
+быть&nbsp;подменён&nbsp;клиентом,&nbsp;поэтому&nbsp;поле&nbsp;``owner``&nbsp;доступно&nbsp;только&nbsp;для<br>
+чтения.&nbsp;Поля&nbsp;``topic``&nbsp;и&nbsp;``body``&nbsp;доступны&nbsp;для&nbsp;записи&nbsp;при&nbsp;создании<br>
+сообщения.&nbsp;Дополнительно&nbsp;отдаются&nbsp;производные&nbsp;поля&nbsp;``topic_title``&nbsp;и<br>
+``owner_username``&nbsp;для&nbsp;удобства&nbsp;отображения.</span></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>:<br>
+<dl><dt><a name="PostViewSet-list"><strong>list</strong></a>(self, request, *args, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="rest_framework.mixins.html#CreateModelMixin">rest_framework.mixins.CreateModelMixin</a>:<br>
+<dl><dt><a name="PostViewSet-create"><strong>create</strong></a>(self, request, *args, **kwargs)</dt></dl>
+
+<dl><dt><a name="PostViewSet-get_success_headers"><strong>get_success_headers</strong></a>(self, data)</dt></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.mixins.html#DestroyModelMixin">rest_framework.mixins.DestroyModelMixin</a>:<br>
+<dl><dt><a name="PostViewSet-destroy"><strong>destroy</strong></a>(self, request, *args, **kwargs)</dt></dl>
+
+<dl><dt><a name="PostViewSet-perform_destroy"><strong>perform_destroy</strong></a>(self, instance)</dt></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a>:<br>
+<dl><dt><a name="PostViewSet-get_extra_action_url_map"><strong>get_extra_action_url_map</strong></a>(self)</dt><dd><span class="code">Build&nbsp;a&nbsp;map&nbsp;of&nbsp;{names:&nbsp;urls}&nbsp;for&nbsp;the&nbsp;extra&nbsp;actions.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;will&nbsp;noop&nbsp;if&nbsp;`detail`&nbsp;was&nbsp;not&nbsp;provided&nbsp;as&nbsp;a&nbsp;view&nbsp;initkwarg.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-initialize_request"><strong>initialize_request</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Set&nbsp;the&nbsp;`.action`&nbsp;attribute&nbsp;on&nbsp;the&nbsp;view,&nbsp;depending&nbsp;on&nbsp;the&nbsp;request&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-reverse_action"><strong>reverse_action</strong></a>(self, url_name, *args, **kwargs)</dt><dd><span class="code">Reverse&nbsp;the&nbsp;action&nbsp;for&nbsp;the&nbsp;given&nbsp;`url_name`.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a>:<br>
+<dl><dt><a name="PostViewSet-as_view"><strong>as_view</strong></a>(actions=None, **initkwargs)</dt><dd><span class="code">Because&nbsp;of&nbsp;the&nbsp;way&nbsp;class&nbsp;based&nbsp;views&nbsp;create&nbsp;a&nbsp;closure&nbsp;around&nbsp;the<br>
+instantiated&nbsp;view,&nbsp;we&nbsp;need&nbsp;to&nbsp;totally&nbsp;reimplement&nbsp;`.as_view`,<br>
+and&nbsp;slightly&nbsp;modify&nbsp;the&nbsp;view&nbsp;function&nbsp;that&nbsp;is&nbsp;created&nbsp;and&nbsp;returned.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_extra_actions"><strong>get_extra_actions</strong></a>()</dt><dd><span class="code">Get&nbsp;the&nbsp;methods&nbsp;that&nbsp;are&nbsp;marked&nbsp;as&nbsp;an&nbsp;extra&nbsp;ViewSet&nbsp;`@action`.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><a name="PostViewSet-filter_queryset"><strong>filter_queryset</strong></a>(self, queryset)</dt><dd><span class="code">Given&nbsp;a&nbsp;queryset,&nbsp;filter&nbsp;it&nbsp;with&nbsp;whichever&nbsp;filter&nbsp;backend&nbsp;is&nbsp;in&nbsp;use.<br>
+&nbsp;<br>
+You&nbsp;are&nbsp;unlikely&nbsp;to&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;method,&nbsp;although&nbsp;you&nbsp;may&nbsp;need<br>
+to&nbsp;call&nbsp;it&nbsp;either&nbsp;from&nbsp;a&nbsp;list&nbsp;view,&nbsp;or&nbsp;from&nbsp;a&nbsp;custom&nbsp;`get_object`<br>
+method&nbsp;if&nbsp;you&nbsp;want&nbsp;to&nbsp;apply&nbsp;the&nbsp;configured&nbsp;filtering&nbsp;backend&nbsp;to&nbsp;the<br>
+default&nbsp;queryset.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_object"><strong>get_object</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;the&nbsp;object&nbsp;the&nbsp;view&nbsp;is&nbsp;displaying.<br>
+&nbsp;<br>
+You&nbsp;may&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;if&nbsp;you&nbsp;need&nbsp;to&nbsp;provide&nbsp;non-standard<br>
+queryset&nbsp;lookups.&nbsp;&nbsp;Eg&nbsp;if&nbsp;objects&nbsp;are&nbsp;referenced&nbsp;using&nbsp;multiple<br>
+keyword&nbsp;arguments&nbsp;in&nbsp;the&nbsp;url&nbsp;conf.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_paginated_response"><strong>get_paginated_response</strong></a>(self, data)</dt><dd><span class="code">Return&nbsp;a&nbsp;paginated&nbsp;style&nbsp;`Response`&nbsp;object&nbsp;for&nbsp;the&nbsp;given&nbsp;output&nbsp;data.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_serializer"><strong>get_serializer</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Return&nbsp;the&nbsp;serializer&nbsp;instance&nbsp;that&nbsp;should&nbsp;be&nbsp;used&nbsp;for&nbsp;validating&nbsp;and<br>
+deserializing&nbsp;input,&nbsp;and&nbsp;for&nbsp;serializing&nbsp;output.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_serializer_class"><strong>get_serializer_class</strong></a>(self)</dt><dd><span class="code">Return&nbsp;the&nbsp;class&nbsp;to&nbsp;use&nbsp;for&nbsp;the&nbsp;serializer.<br>
+Defaults&nbsp;to&nbsp;using&nbsp;`self.<strong>serializer_class</strong>`.<br>
+&nbsp;<br>
+You&nbsp;may&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;if&nbsp;you&nbsp;need&nbsp;to&nbsp;provide&nbsp;different<br>
+serializations&nbsp;depending&nbsp;on&nbsp;the&nbsp;incoming&nbsp;request.<br>
+&nbsp;<br>
+(Eg.&nbsp;admins&nbsp;get&nbsp;full&nbsp;serialization,&nbsp;others&nbsp;get&nbsp;basic&nbsp;serialization)</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_serializer_context"><strong>get_serializer_context</strong></a>(self)</dt><dd><span class="code">Extra&nbsp;context&nbsp;provided&nbsp;to&nbsp;the&nbsp;serializer&nbsp;class.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-paginate_queryset"><strong>paginate_queryset</strong></a>(self, queryset)</dt><dd><span class="code">Return&nbsp;a&nbsp;single&nbsp;page&nbsp;of&nbsp;results,&nbsp;or&nbsp;`None`&nbsp;if&nbsp;pagination&nbsp;is&nbsp;disabled.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><a name="PostViewSet-__class_getitem__"><strong>__class_getitem__</strong></a>(*args, **kwargs)</dt><dd><span class="code">#&nbsp;Allow&nbsp;generic&nbsp;typing&nbsp;checking&nbsp;for&nbsp;generic&nbsp;views.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><strong>paginator</strong></dt>
+<dd><span class="code">The&nbsp;paginator&nbsp;instance&nbsp;associated&nbsp;with&nbsp;the&nbsp;view,&nbsp;or&nbsp;`None`.</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><strong>filter_backends</strong> = []</dl>
+
+<dl><dt><strong>lookup_field</strong> = 'pk'</dl>
+
+<dl><dt><strong>lookup_url_kwarg</strong> = None</dl>
+
+<dl><dt><strong>pagination_class</strong> = &lt;class 'forum.pagination.StandardResultsSetPagination'&gt;<dd><span class="code">Стандартная&nbsp;пагинация&nbsp;каталога&nbsp;тем.<br>
+&nbsp;<br>
+Размер&nbsp;страницы&nbsp;зафиксирован&nbsp;и&nbsp;равен&nbsp;десяти&nbsp;записям.&nbsp;Параметр&nbsp;запроса<br>
+для&nbsp;переопределения&nbsp;размера&nbsp;страницы&nbsp;отключён,&nbsp;поэтому&nbsp;клиент&nbsp;не&nbsp;может<br>
+запросить&nbsp;неограниченное&nbsp;количество&nbsp;записей&nbsp;за&nbsp;один&nbsp;раз.</span></dl>
+
+<dl><dt><strong>queryset</strong> = None</dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><a name="PostViewSet-check_object_permissions"><strong>check_object_permissions</strong></a>(self, request, obj)</dt><dd><span class="code">Check&nbsp;if&nbsp;the&nbsp;request&nbsp;should&nbsp;be&nbsp;permitted&nbsp;for&nbsp;a&nbsp;given&nbsp;object.<br>
+Raises&nbsp;an&nbsp;appropriate&nbsp;exception&nbsp;if&nbsp;the&nbsp;request&nbsp;is&nbsp;not&nbsp;permitted.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-check_permissions"><strong>check_permissions</strong></a>(self, request)</dt><dd><span class="code">Check&nbsp;if&nbsp;the&nbsp;request&nbsp;should&nbsp;be&nbsp;permitted.<br>
+Raises&nbsp;an&nbsp;appropriate&nbsp;exception&nbsp;if&nbsp;the&nbsp;request&nbsp;is&nbsp;not&nbsp;permitted.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-check_throttles"><strong>check_throttles</strong></a>(self, request)</dt><dd><span class="code">Check&nbsp;if&nbsp;request&nbsp;should&nbsp;be&nbsp;throttled.<br>
+Raises&nbsp;an&nbsp;appropriate&nbsp;exception&nbsp;if&nbsp;the&nbsp;request&nbsp;is&nbsp;throttled.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-determine_version"><strong>determine_version</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">If&nbsp;versioning&nbsp;is&nbsp;being&nbsp;used,&nbsp;then&nbsp;determine&nbsp;any&nbsp;API&nbsp;version&nbsp;for&nbsp;the<br>
+incoming&nbsp;request.&nbsp;Returns&nbsp;a&nbsp;two-tuple&nbsp;of&nbsp;(version,&nbsp;versioning_scheme)</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-dispatch"><strong>dispatch</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">`.<a href="#PostViewSet-dispatch">dispatch</a>()`&nbsp;is&nbsp;pretty&nbsp;much&nbsp;the&nbsp;same&nbsp;as&nbsp;Django's&nbsp;regular&nbsp;dispatch,<br>
+but&nbsp;with&nbsp;extra&nbsp;hooks&nbsp;for&nbsp;startup,&nbsp;finalize,&nbsp;and&nbsp;exception&nbsp;handling.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-finalize_response"><strong>finalize_response</strong></a>(self, request, response, *args, **kwargs)</dt><dd><span class="code">Returns&nbsp;the&nbsp;final&nbsp;response&nbsp;object.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_authenticate_header"><strong>get_authenticate_header</strong></a>(self, request)</dt><dd><span class="code">If&nbsp;a&nbsp;request&nbsp;is&nbsp;unauthenticated,&nbsp;determine&nbsp;the&nbsp;WWW-Authenticate<br>
+header&nbsp;to&nbsp;use&nbsp;for&nbsp;401&nbsp;responses,&nbsp;if&nbsp;any.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_authenticators"><strong>get_authenticators</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;authenticators&nbsp;that&nbsp;this&nbsp;view&nbsp;can&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_content_negotiator"><strong>get_content_negotiator</strong></a>(self)</dt><dd><span class="code">Instantiate&nbsp;and&nbsp;return&nbsp;the&nbsp;content&nbsp;negotiation&nbsp;class&nbsp;to&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_exception_handler"><strong>get_exception_handler</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;the&nbsp;exception&nbsp;handler&nbsp;that&nbsp;this&nbsp;view&nbsp;uses.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_exception_handler_context"><strong>get_exception_handler_context</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;a&nbsp;dict&nbsp;that&nbsp;is&nbsp;passed&nbsp;through&nbsp;to&nbsp;EXCEPTION_HANDLER,<br>
+as&nbsp;the&nbsp;`context`&nbsp;argument.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_format_suffix"><strong>get_format_suffix</strong></a>(self, **kwargs)</dt><dd><span class="code">Determine&nbsp;if&nbsp;the&nbsp;request&nbsp;includes&nbsp;a&nbsp;'.json'&nbsp;style&nbsp;format&nbsp;suffix</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_parser_context"><strong>get_parser_context</strong></a>(self, http_request)</dt><dd><span class="code">Returns&nbsp;a&nbsp;dict&nbsp;that&nbsp;is&nbsp;passed&nbsp;through&nbsp;to&nbsp;Parser.parse(),<br>
+as&nbsp;the&nbsp;`parser_context`&nbsp;keyword&nbsp;argument.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_parsers"><strong>get_parsers</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;parsers&nbsp;that&nbsp;this&nbsp;view&nbsp;can&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_permissions"><strong>get_permissions</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;permissions&nbsp;that&nbsp;this&nbsp;view&nbsp;requires.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_renderer_context"><strong>get_renderer_context</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;a&nbsp;dict&nbsp;that&nbsp;is&nbsp;passed&nbsp;through&nbsp;to&nbsp;Renderer.render(),<br>
+as&nbsp;the&nbsp;`renderer_context`&nbsp;keyword&nbsp;argument.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_renderers"><strong>get_renderers</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;renderers&nbsp;that&nbsp;this&nbsp;view&nbsp;can&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_throttles"><strong>get_throttles</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;throttles&nbsp;that&nbsp;this&nbsp;view&nbsp;uses.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_view_description"><strong>get_view_description</strong></a>(self, html=False)</dt><dd><span class="code">Return&nbsp;some&nbsp;descriptive&nbsp;text&nbsp;for&nbsp;the&nbsp;view,&nbsp;as&nbsp;used&nbsp;in&nbsp;OPTIONS&nbsp;responses<br>
+and&nbsp;in&nbsp;the&nbsp;browsable&nbsp;API.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-get_view_name"><strong>get_view_name</strong></a>(self)</dt><dd><span class="code">Return&nbsp;the&nbsp;view&nbsp;name,&nbsp;as&nbsp;used&nbsp;in&nbsp;OPTIONS&nbsp;responses&nbsp;and&nbsp;in&nbsp;the<br>
+browsable&nbsp;API.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-handle_exception"><strong>handle_exception</strong></a>(self, exc)</dt><dd><span class="code">Handle&nbsp;any&nbsp;exception&nbsp;that&nbsp;occurs,&nbsp;by&nbsp;returning&nbsp;an&nbsp;appropriate&nbsp;response,<br>
+or&nbsp;re-raising&nbsp;the&nbsp;error.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-http_method_not_allowed"><strong>http_method_not_allowed</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">If&nbsp;`request.method`&nbsp;does&nbsp;not&nbsp;correspond&nbsp;to&nbsp;a&nbsp;handler&nbsp;method,<br>
+determine&nbsp;what&nbsp;kind&nbsp;of&nbsp;exception&nbsp;to&nbsp;raise.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-initial"><strong>initial</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Runs&nbsp;anything&nbsp;that&nbsp;needs&nbsp;to&nbsp;occur&nbsp;prior&nbsp;to&nbsp;calling&nbsp;the&nbsp;method&nbsp;handler.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-options"><strong>options</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Handler&nbsp;method&nbsp;for&nbsp;HTTP&nbsp;'OPTIONS'&nbsp;request.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-perform_authentication"><strong>perform_authentication</strong></a>(self, request)</dt><dd><span class="code">Perform&nbsp;authentication&nbsp;on&nbsp;the&nbsp;incoming&nbsp;request.<br>
+&nbsp;<br>
+Note&nbsp;that&nbsp;if&nbsp;you&nbsp;override&nbsp;this&nbsp;and&nbsp;simply&nbsp;'pass',&nbsp;then&nbsp;authentication<br>
+will&nbsp;instead&nbsp;be&nbsp;performed&nbsp;lazily,&nbsp;the&nbsp;first&nbsp;time&nbsp;either<br>
+`request.user`&nbsp;or&nbsp;`request.auth`&nbsp;is&nbsp;accessed.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-perform_content_negotiation"><strong>perform_content_negotiation</strong></a>(self, request, force=False)</dt><dd><span class="code">Determine&nbsp;which&nbsp;renderer&nbsp;and&nbsp;media&nbsp;type&nbsp;to&nbsp;use&nbsp;render&nbsp;the&nbsp;response.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-permission_denied"><strong>permission_denied</strong></a>(self, request, message=None, code=None)</dt><dd><span class="code">If&nbsp;request&nbsp;is&nbsp;not&nbsp;permitted,&nbsp;determine&nbsp;what&nbsp;kind&nbsp;of&nbsp;exception&nbsp;to&nbsp;raise.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-raise_uncaught_exception"><strong>raise_uncaught_exception</strong></a>(self, exc)</dt></dl>
+
+<dl><dt><a name="PostViewSet-throttled"><strong>throttled</strong></a>(self, request, wait)</dt><dd><span class="code">If&nbsp;request&nbsp;is&nbsp;throttled,&nbsp;determine&nbsp;what&nbsp;kind&nbsp;of&nbsp;exception&nbsp;to&nbsp;raise.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><strong>allowed_methods</strong></dt>
+<dd><span class="code">Wrap&nbsp;Django's&nbsp;private&nbsp;`_allowed_methods`&nbsp;interface&nbsp;in&nbsp;a&nbsp;public&nbsp;property.</span></dd>
+</dl>
+<dl><dt><strong>default_response_headers</strong></dt>
+</dl>
+<hr>
+Data descriptors inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><strong>schema</strong></dt>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><strong>authentication_classes</strong> = [&lt;class 'rest_framework.authentication.SessionAuthentication'&gt;, &lt;class 'rest_framework.authentication.BasicAuthentication'&gt;]</dl>
+
+<dl><dt><strong>content_negotiation_class</strong> = &lt;class 'rest_framework.negotiation.DefaultContentNegotiation'&gt;</dl>
+
+<dl><dt><strong>metadata_class</strong> = &lt;class 'rest_framework.metadata.SimpleMetadata'&gt;<dd><span class="code">This&nbsp;is&nbsp;the&nbsp;default&nbsp;metadata&nbsp;implementation.<br>
+It&nbsp;returns&nbsp;an&nbsp;ad-hoc&nbsp;set&nbsp;of&nbsp;information&nbsp;about&nbsp;the&nbsp;view.<br>
+There&nbsp;are&nbsp;not&nbsp;any&nbsp;formalized&nbsp;standards&nbsp;for&nbsp;`OPTIONS`&nbsp;responses<br>
+for&nbsp;us&nbsp;to&nbsp;base&nbsp;this&nbsp;on.</span></dl>
+
+<dl><dt><strong>parser_classes</strong> = [&lt;class 'rest_framework.parsers.JSONParser'&gt;, &lt;class 'rest_framework.parsers.FormParser'&gt;, &lt;class 'rest_framework.parsers.MultiPartParser'&gt;]</dl>
+
+<dl><dt><strong>renderer_classes</strong> = [&lt;class 'rest_framework.renderers.JSONRenderer'&gt;, &lt;class 'rest_framework.renderers.BrowsableAPIRenderer'&gt;]</dl>
+
+<dl><dt><strong>settings</strong> = &lt;rest_framework.settings.APISettings object&gt;</dl>
+
+<dl><dt><strong>throttle_classes</strong> = []</dl>
+
+<dl><dt><strong>versioning_class</strong> = None</dl>
+
+<hr>
+Methods inherited from <a href="django.views.generic.base.html#View">django.views.generic.base.View</a>:<br>
+<dl><dt><a name="PostViewSet-__init__"><strong>__init__</strong></a>(self, **kwargs)</dt><dd><span class="code">Constructor.&nbsp;Called&nbsp;in&nbsp;the&nbsp;URLconf;&nbsp;can&nbsp;contain&nbsp;helpful&nbsp;extra<br>
+keyword&nbsp;arguments,&nbsp;and&nbsp;other&nbsp;things.</span></dd></dl>
+
+<dl><dt><a name="PostViewSet-setup"><strong>setup</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;attributes&nbsp;shared&nbsp;by&nbsp;all&nbsp;view&nbsp;methods.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="django.views.generic.base.html#View">django.views.generic.base.View</a>:<br>
+<dl><dt><strong>http_method_names</strong> = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace']</dl>
+
+<dl><dt><strong>view_is_async</strong> = False</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TopicViewSet">class <strong>TopicViewSet</strong></a>(<a href="rest_framework.viewsets.html#ReadOnlyModelViewSet">rest_framework.viewsets.ReadOnlyModelViewSet</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TopicViewSet">TopicViewSet</a>(**kwargs)<br>
+&nbsp;<br>
+Вьюсет&nbsp;каталога&nbsp;тем,&nbsp;доступный&nbsp;только&nbsp;для&nbsp;чтения.<br>
+&nbsp;<br>
+Поддерживаются&nbsp;методы&nbsp;``list``&nbsp;и&nbsp;``retrieve``.&nbsp;Стабильный&nbsp;порядок<br>
+записей&nbsp;задаётся&nbsp;мета-классом&nbsp;модели&nbsp;``Topic``&nbsp;(по&nbsp;заголовку,&nbsp;затем&nbsp;по<br>
+идентификатору),&nbsp;а&nbsp;постраничная&nbsp;выдача&nbsp;настраивается&nbsp;глобально.<br>
+&nbsp;<br>
+Список&nbsp;можно&nbsp;фильтровать&nbsp;через&nbsp;``django-filter``&nbsp;набором<br>
+:class:`forum.filters.TopicFilter`&nbsp;(параметры&nbsp;``category``,&nbsp;``pinned``,<br>
+``since``,&nbsp;``moderated``&nbsp;и&nbsp;``is_closed``)&nbsp;и&nbsp;искать&nbsp;по&nbsp;заголовку&nbsp;темы<br>
+через&nbsp;параметр&nbsp;``search``.&nbsp;Оба&nbsp;механизма&nbsp;комбинируются&nbsp;между&nbsp;собой.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="forum.views.html#TopicViewSet">TopicViewSet</a></dd>
+<dd><a href="rest_framework.viewsets.html#ReadOnlyModelViewSet">rest_framework.viewsets.ReadOnlyModelViewSet</a></dd>
+<dd><a href="rest_framework.mixins.html#RetrieveModelMixin">rest_framework.mixins.RetrieveModelMixin</a></dd>
+<dd><a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a></dd>
+<dd><a href="rest_framework.viewsets.html#GenericViewSet">rest_framework.viewsets.GenericViewSet</a></dd>
+<dd><a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a></dd>
+<dd><a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a></dd>
+<dd><a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a></dd>
+<dd><a href="django.views.generic.base.html#View">django.views.generic.base.View</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="TopicViewSet-by_category"><strong>by_category</strong></a>(self, request, category_id=None)</dt><dd><span class="code">Возвращает&nbsp;постраничный&nbsp;список&nbsp;тем&nbsp;одной&nbsp;категории.<br>
+&nbsp;<br>
+Категория&nbsp;выбирается&nbsp;целым&nbsp;идентификатором&nbsp;из&nbsp;параметра&nbsp;пути<br>
+``category/&lt;category_id&gt;``.&nbsp;Действие&nbsp;публичное&nbsp;и&nbsp;не&nbsp;зависит&nbsp;от<br>
+``filter_queryset``:&nbsp;закрытые&nbsp;темы&nbsp;включаются,&nbsp;а&nbsp;несуществующий<br>
+идентификатор&nbsp;даёт&nbsp;пустую&nbsp;страницу&nbsp;с&nbsp;кодом&nbsp;``200``.&nbsp;Нечисловой<br>
+идентификатор&nbsp;не&nbsp;совпадает&nbsp;с&nbsp;маршрутом&nbsp;и&nbsp;приводит&nbsp;к&nbsp;ответу&nbsp;``404``.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-by_query"><strong>by_query</strong></a>(self, request)</dt><dd><span class="code">Возвращает&nbsp;постраничный&nbsp;список&nbsp;тем&nbsp;с&nbsp;ручной&nbsp;фильтрацией.<br>
+&nbsp;<br>
+Параметры&nbsp;``request.query_params``&nbsp;разбираются&nbsp;вручную&nbsp;и<br>
+комбинируются&nbsp;пересечением:&nbsp;``category``&nbsp;задаёт&nbsp;категорию,<br>
+``open``&nbsp;отбирает&nbsp;открытые&nbsp;(``true``/``1``)&nbsp;или&nbsp;закрытые<br>
+(``false``/``0``)&nbsp;темы,&nbsp;а&nbsp;``moderated``&nbsp;—&nbsp;модерируемые&nbsp;или&nbsp;нет.<br>
+Неизвестные&nbsp;и&nbsp;нераспознанные&nbsp;значения&nbsp;игнорируются,&nbsp;нечисловой<br>
+``category``&nbsp;даёт&nbsp;ошибку&nbsp;``400``.&nbsp;Действие&nbsp;публичное.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-create_posts"><strong>create_posts</strong></a>(self, request, pk=None)</dt><dd><span class="code">Создаёт&nbsp;сообщение&nbsp;в&nbsp;теме,&nbsp;выбранной&nbsp;по&nbsp;идентификатору&nbsp;из&nbsp;URL.<br>
+&nbsp;<br>
+Аргумент&nbsp;``pk``&nbsp;не&nbsp;читается&nbsp;напрямую:&nbsp;DRF&nbsp;передаёт&nbsp;его&nbsp;для<br>
+детальных&nbsp;маршрутов,&nbsp;а&nbsp;тема&nbsp;извлекается&nbsp;через&nbsp;``self.<a href="#TopicViewSet-get_object">get_object</a>()``.<br>
+&nbsp;<br>
+Тема&nbsp;берётся&nbsp;из&nbsp;адреса&nbsp;действия&nbsp;и&nbsp;имеет&nbsp;приоритет&nbsp;над&nbsp;полем<br>
+``topic``&nbsp;в&nbsp;теле&nbsp;запроса,&nbsp;поэтому&nbsp;подмена&nbsp;темы&nbsp;клиентом&nbsp;невозможна.<br>
+Автор&nbsp;сообщения&nbsp;подставляется&nbsp;сервером&nbsp;из&nbsp;``request.user``.&nbsp;Для<br>
+проверки&nbsp;используется&nbsp;тот&nbsp;же&nbsp;:class:`PostSerializer`,&nbsp;что&nbsp;и&nbsp;в<br>
+``<a href="#PostViewSet">PostViewSet</a>``,&nbsp;поэтому&nbsp;закрытая&nbsp;тема&nbsp;и&nbsp;некорректный&nbsp;текст&nbsp;дают<br>
+ошибку&nbsp;``400``&nbsp;с&nbsp;теми&nbsp;же&nbsp;ключами&nbsp;полей.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_permissions"><strong>get_permissions</strong></a>(self)</dt><dd><span class="code">Возвращает&nbsp;права&nbsp;доступа&nbsp;в&nbsp;зависимости&nbsp;от&nbsp;действия.<br>
+&nbsp;<br>
+Создание&nbsp;сообщения&nbsp;через&nbsp;объектное&nbsp;действие&nbsp;``create-posts``<br>
+требует&nbsp;аутентификации,&nbsp;чтобы&nbsp;автор&nbsp;сообщения&nbsp;мог&nbsp;быть&nbsp;взят&nbsp;из<br>
+``request.user``.&nbsp;Все&nbsp;остальные&nbsp;действия,&nbsp;включая&nbsp;публичный&nbsp;список<br>
+закреплённых&nbsp;тем&nbsp;и&nbsp;действия&nbsp;только&nbsp;для&nbsp;чтения,&nbsp;используют&nbsp;права,<br>
+объявленные&nbsp;в&nbsp;``permission_classes``&nbsp;(``AllowAny``).</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-pinned"><strong>pinned</strong></a>(self, request)</dt><dd><span class="code">Возвращает&nbsp;постраничный&nbsp;список&nbsp;закреплённых&nbsp;тем.<br>
+&nbsp;<br>
+Действие&nbsp;публичное:&nbsp;гости&nbsp;и&nbsp;аутентифицированные&nbsp;пользователи<br>
+получают&nbsp;только&nbsp;темы&nbsp;с&nbsp;флагом&nbsp;``pinned=True``.&nbsp;Параметры&nbsp;фильтрации<br>
+из&nbsp;``filter_queryset``&nbsp;и&nbsp;поиск&nbsp;сохраняются,&nbsp;порядок&nbsp;записей&nbsp;задаётся<br>
+мета-классом&nbsp;модели&nbsp;``Topic``&nbsp;(по&nbsp;заголовку,&nbsp;затем&nbsp;по<br>
+идентификатору),&nbsp;а&nbsp;выдача&nbsp;оформляется&nbsp;общей&nbsp;пагинацией&nbsp;DRF.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>filter_backends</strong> = [&lt;class 'django_filters.rest_framework.backends.DjangoFilterBackend'&gt;, &lt;class 'rest_framework.filters.SearchFilter'&gt;]</dl>
+
+<dl><dt><strong>filterset_class</strong> = &lt;class 'forum.filters.TopicFilter'&gt;<dd><span class="code">Набор&nbsp;фильтров&nbsp;каталога&nbsp;тем.<br>
+&nbsp;<br>
+Поддерживаются&nbsp;следующие&nbsp;параметры&nbsp;строки&nbsp;запроса:<br>
+&nbsp;<br>
+*&nbsp;``category``&nbsp;—&nbsp;идентификатор&nbsp;категории.&nbsp;В&nbsp;выборку&nbsp;попадают&nbsp;все&nbsp;темы<br>
+&nbsp;&nbsp;этой&nbsp;категории,&nbsp;включая&nbsp;закрытые:&nbsp;фильтр&nbsp;не&nbsp;накладывает&nbsp;ограничений<br>
+&nbsp;&nbsp;на&nbsp;признак&nbsp;``is_closed``;<br>
+*&nbsp;``pinned``&nbsp;—&nbsp;логический&nbsp;признак&nbsp;закрепления&nbsp;темы;<br>
+*&nbsp;``since``&nbsp;—&nbsp;дата&nbsp;создания&nbsp;в&nbsp;формате&nbsp;``ГГГГ-ММ-ДД``.&nbsp;Возвращаются<br>
+&nbsp;&nbsp;темы,&nbsp;созданные&nbsp;в&nbsp;этот&nbsp;день&nbsp;или&nbsp;позже&nbsp;(сравнение&nbsp;по&nbsp;дате,&nbsp;включительно);<br>
+*&nbsp;``moderated``&nbsp;—&nbsp;логический&nbsp;признак&nbsp;модерации&nbsp;темы;<br>
+*&nbsp;``is_closed``&nbsp;—&nbsp;логический&nbsp;признак&nbsp;закрытия&nbsp;темы.<br>
+&nbsp;<br>
+Пустое&nbsp;значение&nbsp;параметра&nbsp;не&nbsp;применяет&nbsp;соответствующий&nbsp;фильтр,&nbsp;а&nbsp;при<br>
+отсутствии&nbsp;совпадений&nbsp;возвращается&nbsp;пустая&nbsp;страница.</span></dl>
+
+<dl><dt><strong>permission_classes</strong> = [&lt;class 'rest_framework.permissions.AllowAny'&gt;]</dl>
+
+<dl><dt><strong>queryset</strong> = &lt;QuerySet [&lt;Topic: Django REST framework&gt;, &lt;Topi...ic: Книги по Python&gt;, &lt;Topic: Тестирование API&gt;]&gt;</dl>
+
+<dl><dt><strong>search_fields</strong> = ['title']</dl>
+
+<dl><dt><strong>serializer_class</strong> = &lt;class 'forum.serializers.TopicSerializer'&gt;<dd><span class="code">Сериализатор&nbsp;темы&nbsp;форума&nbsp;для&nbsp;каталога,&nbsp;доступного&nbsp;только&nbsp;для&nbsp;чтения.<br>
+&nbsp;<br>
+Отдаёт&nbsp;набор&nbsp;сведений,&nbsp;необходимых&nbsp;для&nbsp;отображения&nbsp;темы&nbsp;в&nbsp;списке&nbsp;и<br>
+на&nbsp;детальной&nbsp;странице:&nbsp;идентификаторы,&nbsp;заголовок,&nbsp;название&nbsp;категории,<br>
+флаги&nbsp;состояния&nbsp;и&nbsp;дату&nbsp;создания.</span></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.mixins.html#RetrieveModelMixin">rest_framework.mixins.RetrieveModelMixin</a>:<br>
+<dl><dt><a name="TopicViewSet-retrieve"><strong>retrieve</strong></a>(self, request, *args, **kwargs)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="rest_framework.mixins.html#RetrieveModelMixin">rest_framework.mixins.RetrieveModelMixin</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="rest_framework.mixins.html#ListModelMixin">rest_framework.mixins.ListModelMixin</a>:<br>
+<dl><dt><a name="TopicViewSet-list"><strong>list</strong></a>(self, request, *args, **kwargs)</dt></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a>:<br>
+<dl><dt><a name="TopicViewSet-get_extra_action_url_map"><strong>get_extra_action_url_map</strong></a>(self)</dt><dd><span class="code">Build&nbsp;a&nbsp;map&nbsp;of&nbsp;{names:&nbsp;urls}&nbsp;for&nbsp;the&nbsp;extra&nbsp;actions.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;will&nbsp;noop&nbsp;if&nbsp;`detail`&nbsp;was&nbsp;not&nbsp;provided&nbsp;as&nbsp;a&nbsp;view&nbsp;initkwarg.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-initialize_request"><strong>initialize_request</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Set&nbsp;the&nbsp;`.action`&nbsp;attribute&nbsp;on&nbsp;the&nbsp;view,&nbsp;depending&nbsp;on&nbsp;the&nbsp;request&nbsp;method.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-reverse_action"><strong>reverse_action</strong></a>(self, url_name, *args, **kwargs)</dt><dd><span class="code">Reverse&nbsp;the&nbsp;action&nbsp;for&nbsp;the&nbsp;given&nbsp;`url_name`.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="rest_framework.viewsets.html#ViewSetMixin">rest_framework.viewsets.ViewSetMixin</a>:<br>
+<dl><dt><a name="TopicViewSet-as_view"><strong>as_view</strong></a>(actions=None, **initkwargs)</dt><dd><span class="code">Because&nbsp;of&nbsp;the&nbsp;way&nbsp;class&nbsp;based&nbsp;views&nbsp;create&nbsp;a&nbsp;closure&nbsp;around&nbsp;the<br>
+instantiated&nbsp;view,&nbsp;we&nbsp;need&nbsp;to&nbsp;totally&nbsp;reimplement&nbsp;`.as_view`,<br>
+and&nbsp;slightly&nbsp;modify&nbsp;the&nbsp;view&nbsp;function&nbsp;that&nbsp;is&nbsp;created&nbsp;and&nbsp;returned.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_extra_actions"><strong>get_extra_actions</strong></a>()</dt><dd><span class="code">Get&nbsp;the&nbsp;methods&nbsp;that&nbsp;are&nbsp;marked&nbsp;as&nbsp;an&nbsp;extra&nbsp;ViewSet&nbsp;`@action`.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><a name="TopicViewSet-filter_queryset"><strong>filter_queryset</strong></a>(self, queryset)</dt><dd><span class="code">Given&nbsp;a&nbsp;queryset,&nbsp;filter&nbsp;it&nbsp;with&nbsp;whichever&nbsp;filter&nbsp;backend&nbsp;is&nbsp;in&nbsp;use.<br>
+&nbsp;<br>
+You&nbsp;are&nbsp;unlikely&nbsp;to&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;method,&nbsp;although&nbsp;you&nbsp;may&nbsp;need<br>
+to&nbsp;call&nbsp;it&nbsp;either&nbsp;from&nbsp;a&nbsp;list&nbsp;view,&nbsp;or&nbsp;from&nbsp;a&nbsp;custom&nbsp;`get_object`<br>
+method&nbsp;if&nbsp;you&nbsp;want&nbsp;to&nbsp;apply&nbsp;the&nbsp;configured&nbsp;filtering&nbsp;backend&nbsp;to&nbsp;the<br>
+default&nbsp;queryset.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_object"><strong>get_object</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;the&nbsp;object&nbsp;the&nbsp;view&nbsp;is&nbsp;displaying.<br>
+&nbsp;<br>
+You&nbsp;may&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;if&nbsp;you&nbsp;need&nbsp;to&nbsp;provide&nbsp;non-standard<br>
+queryset&nbsp;lookups.&nbsp;&nbsp;Eg&nbsp;if&nbsp;objects&nbsp;are&nbsp;referenced&nbsp;using&nbsp;multiple<br>
+keyword&nbsp;arguments&nbsp;in&nbsp;the&nbsp;url&nbsp;conf.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_paginated_response"><strong>get_paginated_response</strong></a>(self, data)</dt><dd><span class="code">Return&nbsp;a&nbsp;paginated&nbsp;style&nbsp;`Response`&nbsp;object&nbsp;for&nbsp;the&nbsp;given&nbsp;output&nbsp;data.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_queryset"><strong>get_queryset</strong></a>(self)</dt><dd><span class="code">Get&nbsp;the&nbsp;list&nbsp;of&nbsp;items&nbsp;for&nbsp;this&nbsp;view.<br>
+This&nbsp;must&nbsp;be&nbsp;an&nbsp;iterable,&nbsp;and&nbsp;may&nbsp;be&nbsp;a&nbsp;queryset.<br>
+Defaults&nbsp;to&nbsp;using&nbsp;`self.<strong>queryset</strong>`.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;should&nbsp;always&nbsp;be&nbsp;used&nbsp;rather&nbsp;than&nbsp;accessing&nbsp;`self.<strong>queryset</strong>`<br>
+directly,&nbsp;as&nbsp;`self.<strong>queryset</strong>`&nbsp;gets&nbsp;evaluated&nbsp;only&nbsp;once,&nbsp;and&nbsp;those&nbsp;results<br>
+are&nbsp;cached&nbsp;for&nbsp;all&nbsp;subsequent&nbsp;requests.<br>
+&nbsp;<br>
+You&nbsp;may&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;if&nbsp;you&nbsp;need&nbsp;to&nbsp;provide&nbsp;different<br>
+querysets&nbsp;depending&nbsp;on&nbsp;the&nbsp;incoming&nbsp;request.<br>
+&nbsp;<br>
+(Eg.&nbsp;return&nbsp;a&nbsp;list&nbsp;of&nbsp;items&nbsp;that&nbsp;is&nbsp;specific&nbsp;to&nbsp;the&nbsp;user)</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_serializer"><strong>get_serializer</strong></a>(self, *args, **kwargs)</dt><dd><span class="code">Return&nbsp;the&nbsp;serializer&nbsp;instance&nbsp;that&nbsp;should&nbsp;be&nbsp;used&nbsp;for&nbsp;validating&nbsp;and<br>
+deserializing&nbsp;input,&nbsp;and&nbsp;for&nbsp;serializing&nbsp;output.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_serializer_class"><strong>get_serializer_class</strong></a>(self)</dt><dd><span class="code">Return&nbsp;the&nbsp;class&nbsp;to&nbsp;use&nbsp;for&nbsp;the&nbsp;serializer.<br>
+Defaults&nbsp;to&nbsp;using&nbsp;`self.<strong>serializer_class</strong>`.<br>
+&nbsp;<br>
+You&nbsp;may&nbsp;want&nbsp;to&nbsp;override&nbsp;this&nbsp;if&nbsp;you&nbsp;need&nbsp;to&nbsp;provide&nbsp;different<br>
+serializations&nbsp;depending&nbsp;on&nbsp;the&nbsp;incoming&nbsp;request.<br>
+&nbsp;<br>
+(Eg.&nbsp;admins&nbsp;get&nbsp;full&nbsp;serialization,&nbsp;others&nbsp;get&nbsp;basic&nbsp;serialization)</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_serializer_context"><strong>get_serializer_context</strong></a>(self)</dt><dd><span class="code">Extra&nbsp;context&nbsp;provided&nbsp;to&nbsp;the&nbsp;serializer&nbsp;class.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-paginate_queryset"><strong>paginate_queryset</strong></a>(self, queryset)</dt><dd><span class="code">Return&nbsp;a&nbsp;single&nbsp;page&nbsp;of&nbsp;results,&nbsp;or&nbsp;`None`&nbsp;if&nbsp;pagination&nbsp;is&nbsp;disabled.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><a name="TopicViewSet-__class_getitem__"><strong>__class_getitem__</strong></a>(*args, **kwargs)</dt><dd><span class="code">#&nbsp;Allow&nbsp;generic&nbsp;typing&nbsp;checking&nbsp;for&nbsp;generic&nbsp;views.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><strong>paginator</strong></dt>
+<dd><span class="code">The&nbsp;paginator&nbsp;instance&nbsp;associated&nbsp;with&nbsp;the&nbsp;view,&nbsp;or&nbsp;`None`.</span></dd>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="rest_framework.generics.html#GenericAPIView">rest_framework.generics.GenericAPIView</a>:<br>
+<dl><dt><strong>lookup_field</strong> = 'pk'</dl>
+
+<dl><dt><strong>lookup_url_kwarg</strong> = None</dl>
+
+<dl><dt><strong>pagination_class</strong> = &lt;class 'forum.pagination.StandardResultsSetPagination'&gt;<dd><span class="code">Стандартная&nbsp;пагинация&nbsp;каталога&nbsp;тем.<br>
+&nbsp;<br>
+Размер&nbsp;страницы&nbsp;зафиксирован&nbsp;и&nbsp;равен&nbsp;десяти&nbsp;записям.&nbsp;Параметр&nbsp;запроса<br>
+для&nbsp;переопределения&nbsp;размера&nbsp;страницы&nbsp;отключён,&nbsp;поэтому&nbsp;клиент&nbsp;не&nbsp;может<br>
+запросить&nbsp;неограниченное&nbsp;количество&nbsp;записей&nbsp;за&nbsp;один&nbsp;раз.</span></dl>
+
+<hr>
+Methods inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><a name="TopicViewSet-check_object_permissions"><strong>check_object_permissions</strong></a>(self, request, obj)</dt><dd><span class="code">Check&nbsp;if&nbsp;the&nbsp;request&nbsp;should&nbsp;be&nbsp;permitted&nbsp;for&nbsp;a&nbsp;given&nbsp;object.<br>
+Raises&nbsp;an&nbsp;appropriate&nbsp;exception&nbsp;if&nbsp;the&nbsp;request&nbsp;is&nbsp;not&nbsp;permitted.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-check_permissions"><strong>check_permissions</strong></a>(self, request)</dt><dd><span class="code">Check&nbsp;if&nbsp;the&nbsp;request&nbsp;should&nbsp;be&nbsp;permitted.<br>
+Raises&nbsp;an&nbsp;appropriate&nbsp;exception&nbsp;if&nbsp;the&nbsp;request&nbsp;is&nbsp;not&nbsp;permitted.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-check_throttles"><strong>check_throttles</strong></a>(self, request)</dt><dd><span class="code">Check&nbsp;if&nbsp;request&nbsp;should&nbsp;be&nbsp;throttled.<br>
+Raises&nbsp;an&nbsp;appropriate&nbsp;exception&nbsp;if&nbsp;the&nbsp;request&nbsp;is&nbsp;throttled.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-determine_version"><strong>determine_version</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">If&nbsp;versioning&nbsp;is&nbsp;being&nbsp;used,&nbsp;then&nbsp;determine&nbsp;any&nbsp;API&nbsp;version&nbsp;for&nbsp;the<br>
+incoming&nbsp;request.&nbsp;Returns&nbsp;a&nbsp;two-tuple&nbsp;of&nbsp;(version,&nbsp;versioning_scheme)</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-dispatch"><strong>dispatch</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">`.<a href="#TopicViewSet-dispatch">dispatch</a>()`&nbsp;is&nbsp;pretty&nbsp;much&nbsp;the&nbsp;same&nbsp;as&nbsp;Django's&nbsp;regular&nbsp;dispatch,<br>
+but&nbsp;with&nbsp;extra&nbsp;hooks&nbsp;for&nbsp;startup,&nbsp;finalize,&nbsp;and&nbsp;exception&nbsp;handling.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-finalize_response"><strong>finalize_response</strong></a>(self, request, response, *args, **kwargs)</dt><dd><span class="code">Returns&nbsp;the&nbsp;final&nbsp;response&nbsp;object.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_authenticate_header"><strong>get_authenticate_header</strong></a>(self, request)</dt><dd><span class="code">If&nbsp;a&nbsp;request&nbsp;is&nbsp;unauthenticated,&nbsp;determine&nbsp;the&nbsp;WWW-Authenticate<br>
+header&nbsp;to&nbsp;use&nbsp;for&nbsp;401&nbsp;responses,&nbsp;if&nbsp;any.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_authenticators"><strong>get_authenticators</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;authenticators&nbsp;that&nbsp;this&nbsp;view&nbsp;can&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_content_negotiator"><strong>get_content_negotiator</strong></a>(self)</dt><dd><span class="code">Instantiate&nbsp;and&nbsp;return&nbsp;the&nbsp;content&nbsp;negotiation&nbsp;class&nbsp;to&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_exception_handler"><strong>get_exception_handler</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;the&nbsp;exception&nbsp;handler&nbsp;that&nbsp;this&nbsp;view&nbsp;uses.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_exception_handler_context"><strong>get_exception_handler_context</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;a&nbsp;dict&nbsp;that&nbsp;is&nbsp;passed&nbsp;through&nbsp;to&nbsp;EXCEPTION_HANDLER,<br>
+as&nbsp;the&nbsp;`context`&nbsp;argument.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_format_suffix"><strong>get_format_suffix</strong></a>(self, **kwargs)</dt><dd><span class="code">Determine&nbsp;if&nbsp;the&nbsp;request&nbsp;includes&nbsp;a&nbsp;'.json'&nbsp;style&nbsp;format&nbsp;suffix</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_parser_context"><strong>get_parser_context</strong></a>(self, http_request)</dt><dd><span class="code">Returns&nbsp;a&nbsp;dict&nbsp;that&nbsp;is&nbsp;passed&nbsp;through&nbsp;to&nbsp;Parser.parse(),<br>
+as&nbsp;the&nbsp;`parser_context`&nbsp;keyword&nbsp;argument.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_parsers"><strong>get_parsers</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;parsers&nbsp;that&nbsp;this&nbsp;view&nbsp;can&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_renderer_context"><strong>get_renderer_context</strong></a>(self)</dt><dd><span class="code">Returns&nbsp;a&nbsp;dict&nbsp;that&nbsp;is&nbsp;passed&nbsp;through&nbsp;to&nbsp;Renderer.render(),<br>
+as&nbsp;the&nbsp;`renderer_context`&nbsp;keyword&nbsp;argument.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_renderers"><strong>get_renderers</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;renderers&nbsp;that&nbsp;this&nbsp;view&nbsp;can&nbsp;use.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_throttles"><strong>get_throttles</strong></a>(self)</dt><dd><span class="code">Instantiates&nbsp;and&nbsp;returns&nbsp;the&nbsp;list&nbsp;of&nbsp;throttles&nbsp;that&nbsp;this&nbsp;view&nbsp;uses.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_view_description"><strong>get_view_description</strong></a>(self, html=False)</dt><dd><span class="code">Return&nbsp;some&nbsp;descriptive&nbsp;text&nbsp;for&nbsp;the&nbsp;view,&nbsp;as&nbsp;used&nbsp;in&nbsp;OPTIONS&nbsp;responses<br>
+and&nbsp;in&nbsp;the&nbsp;browsable&nbsp;API.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-get_view_name"><strong>get_view_name</strong></a>(self)</dt><dd><span class="code">Return&nbsp;the&nbsp;view&nbsp;name,&nbsp;as&nbsp;used&nbsp;in&nbsp;OPTIONS&nbsp;responses&nbsp;and&nbsp;in&nbsp;the<br>
+browsable&nbsp;API.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-handle_exception"><strong>handle_exception</strong></a>(self, exc)</dt><dd><span class="code">Handle&nbsp;any&nbsp;exception&nbsp;that&nbsp;occurs,&nbsp;by&nbsp;returning&nbsp;an&nbsp;appropriate&nbsp;response,<br>
+or&nbsp;re-raising&nbsp;the&nbsp;error.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-http_method_not_allowed"><strong>http_method_not_allowed</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">If&nbsp;`request.method`&nbsp;does&nbsp;not&nbsp;correspond&nbsp;to&nbsp;a&nbsp;handler&nbsp;method,<br>
+determine&nbsp;what&nbsp;kind&nbsp;of&nbsp;exception&nbsp;to&nbsp;raise.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-initial"><strong>initial</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Runs&nbsp;anything&nbsp;that&nbsp;needs&nbsp;to&nbsp;occur&nbsp;prior&nbsp;to&nbsp;calling&nbsp;the&nbsp;method&nbsp;handler.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-options"><strong>options</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Handler&nbsp;method&nbsp;for&nbsp;HTTP&nbsp;'OPTIONS'&nbsp;request.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-perform_authentication"><strong>perform_authentication</strong></a>(self, request)</dt><dd><span class="code">Perform&nbsp;authentication&nbsp;on&nbsp;the&nbsp;incoming&nbsp;request.<br>
+&nbsp;<br>
+Note&nbsp;that&nbsp;if&nbsp;you&nbsp;override&nbsp;this&nbsp;and&nbsp;simply&nbsp;'pass',&nbsp;then&nbsp;authentication<br>
+will&nbsp;instead&nbsp;be&nbsp;performed&nbsp;lazily,&nbsp;the&nbsp;first&nbsp;time&nbsp;either<br>
+`request.user`&nbsp;or&nbsp;`request.auth`&nbsp;is&nbsp;accessed.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-perform_content_negotiation"><strong>perform_content_negotiation</strong></a>(self, request, force=False)</dt><dd><span class="code">Determine&nbsp;which&nbsp;renderer&nbsp;and&nbsp;media&nbsp;type&nbsp;to&nbsp;use&nbsp;render&nbsp;the&nbsp;response.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-permission_denied"><strong>permission_denied</strong></a>(self, request, message=None, code=None)</dt><dd><span class="code">If&nbsp;request&nbsp;is&nbsp;not&nbsp;permitted,&nbsp;determine&nbsp;what&nbsp;kind&nbsp;of&nbsp;exception&nbsp;to&nbsp;raise.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-raise_uncaught_exception"><strong>raise_uncaught_exception</strong></a>(self, exc)</dt></dl>
+
+<dl><dt><a name="TopicViewSet-throttled"><strong>throttled</strong></a>(self, request, wait)</dt><dd><span class="code">If&nbsp;request&nbsp;is&nbsp;throttled,&nbsp;determine&nbsp;what&nbsp;kind&nbsp;of&nbsp;exception&nbsp;to&nbsp;raise.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><strong>allowed_methods</strong></dt>
+<dd><span class="code">Wrap&nbsp;Django's&nbsp;private&nbsp;`_allowed_methods`&nbsp;interface&nbsp;in&nbsp;a&nbsp;public&nbsp;property.</span></dd>
+</dl>
+<dl><dt><strong>default_response_headers</strong></dt>
+</dl>
+<hr>
+Data descriptors inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><strong>schema</strong></dt>
+</dl>
+<hr>
+Data and other attributes inherited from <a href="rest_framework.views.html#APIView">rest_framework.views.APIView</a>:<br>
+<dl><dt><strong>authentication_classes</strong> = [&lt;class 'rest_framework.authentication.SessionAuthentication'&gt;, &lt;class 'rest_framework.authentication.BasicAuthentication'&gt;]</dl>
+
+<dl><dt><strong>content_negotiation_class</strong> = &lt;class 'rest_framework.negotiation.DefaultContentNegotiation'&gt;</dl>
+
+<dl><dt><strong>metadata_class</strong> = &lt;class 'rest_framework.metadata.SimpleMetadata'&gt;<dd><span class="code">This&nbsp;is&nbsp;the&nbsp;default&nbsp;metadata&nbsp;implementation.<br>
+It&nbsp;returns&nbsp;an&nbsp;ad-hoc&nbsp;set&nbsp;of&nbsp;information&nbsp;about&nbsp;the&nbsp;view.<br>
+There&nbsp;are&nbsp;not&nbsp;any&nbsp;formalized&nbsp;standards&nbsp;for&nbsp;`OPTIONS`&nbsp;responses<br>
+for&nbsp;us&nbsp;to&nbsp;base&nbsp;this&nbsp;on.</span></dl>
+
+<dl><dt><strong>parser_classes</strong> = [&lt;class 'rest_framework.parsers.JSONParser'&gt;, &lt;class 'rest_framework.parsers.FormParser'&gt;, &lt;class 'rest_framework.parsers.MultiPartParser'&gt;]</dl>
+
+<dl><dt><strong>renderer_classes</strong> = [&lt;class 'rest_framework.renderers.JSONRenderer'&gt;, &lt;class 'rest_framework.renderers.BrowsableAPIRenderer'&gt;]</dl>
+
+<dl><dt><strong>settings</strong> = &lt;rest_framework.settings.APISettings object&gt;</dl>
+
+<dl><dt><strong>throttle_classes</strong> = []</dl>
+
+<dl><dt><strong>versioning_class</strong> = None</dl>
+
+<hr>
+Methods inherited from <a href="django.views.generic.base.html#View">django.views.generic.base.View</a>:<br>
+<dl><dt><a name="TopicViewSet-__init__"><strong>__init__</strong></a>(self, **kwargs)</dt><dd><span class="code">Constructor.&nbsp;Called&nbsp;in&nbsp;the&nbsp;URLconf;&nbsp;can&nbsp;contain&nbsp;helpful&nbsp;extra<br>
+keyword&nbsp;arguments,&nbsp;and&nbsp;other&nbsp;things.</span></dd></dl>
+
+<dl><dt><a name="TopicViewSet-setup"><strong>setup</strong></a>(self, request, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;attributes&nbsp;shared&nbsp;by&nbsp;all&nbsp;view&nbsp;methods.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="django.views.generic.base.html#View">django.views.generic.base.View</a>:<br>
+<dl><dt><strong>http_method_names</strong> = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace']</dl>
+
+<dl><dt><strong>view_is_async</strong> = False</dl>
+
+</td></tr></table></td></tr></table>
+</body></html>

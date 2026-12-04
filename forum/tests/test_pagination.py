@@ -10,6 +10,7 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from forum.models import Category, Topic
+from forum.pagination import StandardResultsSetPagination
 
 
 class PaginationCountTests(APITestCase):
@@ -106,8 +107,6 @@ class PaginationConfigTests(APITestCase):
 
     def test_standard_pagination_page_size_is_ten(self):
         """Класс ``StandardResultsSetPagination`` задаёт размер страницы 10."""
-        from forum.pagination import StandardResultsSetPagination
-
         self.assertEqual(StandardResultsSetPagination.page_size, 10)
 
     def test_default_pagination_class_setting(self):

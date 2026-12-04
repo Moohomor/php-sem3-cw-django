@@ -20,7 +20,9 @@ class TopicExportResource(resources.ModelResource):
         attribute="moderated_label", column_name="Модерация"
     )
 
-    class Meta:
+    # Метаданные декларативны: класс служит контейнером настроек
+    # django-import-export и не содержит собственных публичных методов.
+    class Meta:  # pylint: disable=too-few-public-methods
         """Метаданные ресурса экспорта."""
 
         model = Topic

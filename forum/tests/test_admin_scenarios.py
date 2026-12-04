@@ -68,8 +68,8 @@ class TopicAdminConfigTests(TestCase):
     def test_posts_count_column_has_russian_description_and_ordering(self):
         """Колонка сообщений имеет русское имя и сортировку по ``posts_total``."""
         method = TopicAdmin.posts_count
-        self.assertEqual(method.short_description, "Сообщений")
-        self.assertEqual(method.admin_order_field, "posts_total")
+        self.assertEqual(getattr(method, "short_description"), "Сообщений")
+        self.assertEqual(getattr(method, "admin_order_field"), "posts_total")
 
     def test_search_fields_cover_title_and_category(self):
         """Поиск охватывает заголовок темы и название категории."""

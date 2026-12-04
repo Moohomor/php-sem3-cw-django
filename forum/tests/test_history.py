@@ -12,6 +12,11 @@ from django.test import TestCase
 
 from forum.models import Category, Topic
 
+# django-simple-history атрибутирует автора изменения через ``_history_user``;
+# это документированный публичный хук библиотеки, а не внутренний атрибут
+# нашего кода, поэтому обращение к нему в тестах оправдано.
+# pylint: disable=protected-access
+
 User = get_user_model()
 
 

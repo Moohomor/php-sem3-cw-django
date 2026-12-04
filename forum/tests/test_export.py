@@ -18,6 +18,7 @@ from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase
 from openpyxl import load_workbook
 
+from forum import resources as forum_resources
 from forum.models import Category, Topic
 
 User = get_user_model()
@@ -63,8 +64,6 @@ class TopicExportResourceTests(TestCase):
 
     def _get_resource_class(self):
         """Возвращает класс ресурса или фиксирует его отсутствие."""
-        from forum import resources as forum_resources
-
         resource_class = getattr(forum_resources, "TopicExportResource", None)
         if resource_class is None:
             self.fail("В модуле forum.resources нет класса TopicExportResource")

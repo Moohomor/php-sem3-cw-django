@@ -21,7 +21,9 @@ from forum.models import Post, Topic
 from forum.serializers import PostSerializer, TopicSerializer
 
 
-class TopicViewSet(ReadOnlyModelViewSet):
+# DRF-вьюсет собирается из многих миксинов и базовых классов фреймворка,
+# поэтому число предков задаётся архитектурой DRF, а не кодом приложения.
+class TopicViewSet(ReadOnlyModelViewSet):  # pylint: disable=too-many-ancestors
     """Вьюсет каталога тем, доступный только для чтения.
 
     Поддерживаются методы ``list`` и ``retrieve``. Стабильный порядок
@@ -115,14 +117,14 @@ class TopicViewSet(ReadOnlyModelViewSet):
         if raw_category:
             try:
                 category_id = int(raw_category)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError) as exc:
                 raise ValidationError(
                     {
                         "category": (
                             "Идентификатор категории должен быть целым числом."
                         )
                     }
-                )
+                ) from exc
             queryset = queryset.filter(category_id=category_id)
 
         raw_open = request.query_params.get("open")
@@ -144,8 +146,11 @@ class TopicViewSet(ReadOnlyModelViewSet):
         return self._paginated_topics(queryset)
 
     @action(detail=True, methods=["post"], url_path="create-posts")
-    def create_posts(self, request, pk=None):
+    def create_posts(self, request, pk=None):  # pylint: disable=unused-argument
         """Создаёт сообщение в теме, выбранной по идентификатору из URL.
+
+        Аргумент ``pk`` не читается напрямую: DRF передаёт его для
+        детальных маршрутов, а тема извлекается через ``self.get_object()``.
 
         Тема берётся из адреса действия и имеет приоритет над полем
         ``topic`` в теле запроса, поэтому подмена темы клиентом невозможна.
@@ -166,7 +171,8 @@ class TopicViewSet(ReadOnlyModelViewSet):
         return Response(serializer.data, status=201)
 
 
-class PostViewSet(
+# Набор миксинов ниже выбран явно; итоговое число предков диктуется DRF.
+class PostViewSet(  # pylint: disable=too-many-ancestors
     ListModelMixin,
     CreateModelMixin,
     DestroyModelMixin,

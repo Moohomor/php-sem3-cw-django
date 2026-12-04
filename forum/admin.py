@@ -72,8 +72,13 @@ class TopicAdmin(ExportMixin, SimpleHistoryAdmin):
         return getattr(obj, "posts_total", obj.posts.count())
 
     @admin.action(description="Скачать XLSX: все темы")
-    def export_all_topics_xlsx(self, request, queryset):
-        """Выгружает все темы форума в файл XLSX."""
+    def export_all_topics_xlsx(self, request, _queryset):
+        """Выгружает все темы форума в файл XLSX.
+
+        Аргумент ``_queryset`` (выбранные в админке темы) намеренно не
+        используется: действие по контракту выгружает весь форум, а не
+        только отмеченные строки.
+        """
         resource = self.resource_class()
         dataset = resource.export(queryset=resource.get_export_queryset(request))
         payload = dataset.export("xlsx")
@@ -90,8 +95,12 @@ class TopicAdmin(ExportMixin, SimpleHistoryAdmin):
         return response
 
     @admin.action(description="Скачать XLSX: закреплённые темы")
-    def export_pinned_topics_xlsx(self, request, queryset):
-        """Выгружает только закреплённые темы форума в файл XLSX."""
+    def export_pinned_topics_xlsx(self, request, _queryset):
+        """Выгружает только закреплённые темы форума в файл XLSX.
+
+        Аргумент ``_queryset`` (выбранные в админке темы) намеренно не
+        используется: действие выгружает все закреплённые темы форума.
+        """
         request.export_scope = "pinned"
         resource = self.resource_class()
         dataset = resource.export(queryset=resource.get_export_queryset(request))

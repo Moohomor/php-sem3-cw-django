@@ -10,6 +10,7 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.mixins import CreateModelMixin, DestroyModelMixin, ListModelMixin
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -54,6 +55,16 @@ class TopicViewSet(ReadOnlyModelViewSet):
             return [IsAuthenticated()]
         return [permission() for permission in self.permission_classes]
 
+    def _paginated_topics(self, queryset):
+        """Отдаёт queryset тем страницей DRF."""
+
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            return self.get_paginated_response(
+                self.get_serializer(page, many=True).data
+            )
+        return Response(self.get_serializer(queryset, many=True).data)
+
     @action(detail=False, methods=["get"])
     def pinned(self, request):
         """Возвращает постраничный список закреплённых тем.
@@ -66,12 +77,71 @@ class TopicViewSet(ReadOnlyModelViewSet):
         """
 
         queryset = self.filter_queryset(self.get_queryset()).filter(pinned=True)
-        page = self.paginate_queryset(queryset)
-        if page is not None:
-            serializer = self.get_serializer(page, many=True)
-            return self.get_paginated_response(serializer.data)
-        serializer = self.get_serializer(queryset, many=True)
-        return Response(serializer.data)
+        return self._paginated_topics(queryset)
+
+    @action(
+        detail=False,
+        methods=["get"],
+        url_path=r"category/(?P<category_id>\d+)",
+    )
+    def by_category(self, request, category_id=None):
+        """Возвращает постраничный список тем одной категории.
+
+        Категория выбирается целым идентификатором из параметра пути
+        ``category/<category_id>``. Действие публичное и не зависит от
+        ``filter_queryset``: закрытые темы включаются, а несуществующий
+        идентификатор даёт пустую страницу с кодом ``200``. Нечисловой
+        идентификатор не совпадает с маршрутом и приводит к ответу ``404``.
+        """
+
+        queryset = self.get_queryset().filter(category_id=category_id)
+        return self._paginated_topics(queryset)
+
+    @action(detail=False, methods=["get"], url_path="by-query")
+    def by_query(self, request):
+        """Возвращает постраничный список тем с ручной фильтрацией.
+
+        Параметры ``request.query_params`` разбираются вручную и
+        комбинируются пересечением: ``category`` задаёт категорию,
+        ``open`` отбирает открытые (``true``/``1``) или закрытые
+        (``false``/``0``) темы, а ``moderated`` — модерируемые или нет.
+        Неизвестные и нераспознанные значения игнорируются, нечисловой
+        ``category`` даёт ошибку ``400``. Действие публичное.
+        """
+
+        queryset = self.get_queryset()
+
+        raw_category = request.query_params.get("category")
+        if raw_category:
+            try:
+                category_id = int(raw_category)
+            except (TypeError, ValueError):
+                raise ValidationError(
+                    {
+                        "category": (
+                            "Идентификатор категории должен быть целым числом."
+                        )
+                    }
+                )
+            queryset = queryset.filter(category_id=category_id)
+
+        raw_open = request.query_params.get("open")
+        if raw_open is not None:
+            value = raw_open.lower()
+            if value in ("true", "1"):
+                queryset = queryset.filter(is_closed=False)
+            elif value in ("false", "0"):
+                queryset = queryset.filter(is_closed=True)
+
+        raw_moderated = request.query_params.get("moderated")
+        if raw_moderated is not None:
+            value = raw_moderated.lower()
+            if value in ("true", "1"):
+                queryset = queryset.filter(moderated=True)
+            elif value in ("false", "0"):
+                queryset = queryset.filter(moderated=False)
+
+        return self._paginated_topics(queryset)
 
     @action(detail=True, methods=["post"], url_path="create-posts")
     def create_posts(self, request, pk=None):

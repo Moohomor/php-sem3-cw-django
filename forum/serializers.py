@@ -50,6 +50,10 @@ class PostSerializer(serializers.ModelSerializer):
     ``owner_username`` для удобства отображения.
     """
 
+    body = serializers.CharField(
+        trim_whitespace=False,
+        allow_blank=True,
+    )
     topic_title = serializers.CharField(
         source="topic.title",
         read_only=True,
@@ -86,3 +90,22 @@ class PostSerializer(serializers.ModelSerializer):
                 "Тема закрыта: новые сообщения запрещены."
             )
         return value
+
+    def validate_body(self, value):
+        """Проверяет текст сообщения по доменным правилам.
+
+        Текст обрезается от ведущих и замыкающих пробельных символов:
+        пустой после обрезки текст запрещён, а его длина не должна
+        превышать 2000 символов. Сохраняется именно обрезанный текст.
+        """
+
+        body = value.strip()
+        if not body:
+            raise serializers.ValidationError(
+                "Текст сообщения не может быть пустым."
+            )
+        if len(body) > 2000:
+            raise serializers.ValidationError(
+                "Текст сообщения не должен превышать 2000 символов."
+            )
+        return body

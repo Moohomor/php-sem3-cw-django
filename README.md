@@ -251,6 +251,7 @@ docker compose up --build                  # migrate + seed_demo выполня�
 | [13-acceptance-checklist.md](docs/13-acceptance-checklist.md) | пошаговая приёмка пунктов 1–17 |
 | [14-defense-qa.md](docs/14-defense-qa.md) | ответы на вопросы защиты и контрольный вопрос |
 | [15-report.md](docs/15-report.md) | полный отчёт по курсовой работе |
+| [screenshots/README.md](docs/screenshots/README.md) | скриншоты живой проверки в браузере (API, админка, история, экспорт) |
 | [docs/pydoc/index.html](docs/pydoc/index.html) | сгенерированная документация по коду (Pydoc) |
 
 ---

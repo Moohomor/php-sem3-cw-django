@@ -425,13 +425,20 @@ curl -i -u anna:anna12345 -H "Content-Type: application/json" -d '{"body": "y"*2
 **Как повторить.** Исходные данные: не нужны. Роль: любая.
 
 ```bash
-cd /home/user/php-sem3-cw-django
+# Linux/macOS, из корня репозитория
 source .venv/bin/activate
 pylint forum forum_project --fail-under=9
 echo $?   # ➜ 0
 ```
 
-Эквивалент без активации: `.venv/bin/pylint forum forum_project --fail-under=9`. Ожидаемо: последняя строка `Your code has been rated at 9.95/10`, код возврата `0`, в выводе есть `R0801`, но нет сообщений уровня `E`. Проверено запуском.
+```powershell
+# Windows (PowerShell), из корня репозитория
+.venv\Scripts\Activate.ps1
+pylint forum forum_project --fail-under=9
+$LASTEXITCODE   # ➜ 0
+```
+
+Эквивалент без активации: `.venv/bin/pylint forum forum_project --fail-under=9` (Linux/macOS) или `.venv\Scripts\pylint.exe forum forum_project --fail-under=9` (Windows). Ожидаемо: последняя строка `Your code has been rated at 9.95/10`, код возврата `0`, в выводе есть `R0801`, но нет сообщений уровня `E`. Проверено запуском.
 
 ### 16. Запустить проект локально и в Docker
 
@@ -442,11 +449,24 @@ echo $?   # ➜ 0
 **Как повторить.** Локально:
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-rm -f db.sqlite3 && .venv/bin/python manage.py migrate && .venv/bin/python manage.py seed_demo
-.venv/bin/python manage.py runserver        # http://127.0.0.1:8000/
-.venv/bin/python manage.py test             # 191 тест, OK
+# Linux/macOS
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+rm -f db.sqlite3 && python manage.py migrate && python manage.py seed_demo
+python manage.py runserver        # http://127.0.0.1:8000/
+python manage.py test            # 191 тест, OK
+```
+
+```powershell
+# Windows (PowerShell)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Remove-Item -Force db.sqlite3 -ErrorAction SilentlyContinue
+python manage.py migrate; python manage.py seed_demo
+python manage.py runserver        # http://127.0.0.1:8000/
+python manage.py test            # 191 тест, OK
 ```
 
 В Docker:

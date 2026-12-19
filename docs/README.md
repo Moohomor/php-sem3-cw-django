@@ -73,22 +73,51 @@ php-sem3-cw-django/
 
 ## Быстрый старт
 
+Из корня репозитория (там, где `manage.py`). Подробнее — [11-local-and-docker.md](11-local-and-docker.md).
+
+Linux / macOS:
+
 ```bash
 # 1. зависимости (если .venv ещё нет)
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
 # 2. миграции и демо-данные
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_demo
+python manage.py migrate
+python manage.py seed_demo
 
 # 3. запуск
-.venv/bin/python manage.py runserver
+python manage.py runserver
 # открыть http://127.0.0.1:8000/api/topics/  и  /admin/
 
-# 4. а все тесты
-.venv/bin/python manage.py test
+# 4. все тесты
+python manage.py test
 ```
+
+Windows (PowerShell):
+
+```powershell
+# 1. зависимости (если .venv ещё нет)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 2. миграции и демо-данные
+python manage.py migrate
+python manage.py seed_demo
+
+# 3. запуск
+python manage.py runserver
+# открыть http://127.0.0.1:8000/api/topics/  и  /admin/
+
+# 4. все тесты
+python manage.py test
+```
+
+> В остальных документах команды вида `.venv/bin/python ...` записаны для
+> Linux/macOS. В Windows используйте `.venv\Scripts\python.exe ...` или
+> активируйте venv и пишите `python ...`.
 
 Демо-пользователи: `admin / admin12345` (суперпользователь), `anna /
 anna12345`, `boris / boris12345`.

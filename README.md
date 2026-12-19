@@ -33,15 +33,17 @@
 
 ## 2. Локальный запуск: быстрый старт
 
-Рабочая директория — корень репозитория. Команды выполняются в одном терминале по порядку:
+Рабочая директория — корень репозитория (каталог, где лежит `manage.py`). Путь в `cd` условный: подставьте свой. Команды выполняются в одном терминале по порядку.
+
+### Linux / macOS
 
 ```bash
-cd /home/user/php-sem3-cw-django
+cd ~/php-sem3-cw-django
 
 # 1. Чистая база и виртуальное окружение
 rm -f db.sqlite3
 python3 -m venv .venv
-source .venv/bin/activate          # в Linux/macOS; в Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 
 # 2. Схема и демонстрационные данные
@@ -51,6 +53,29 @@ python manage.py seed_demo
 # 3. Сервер разработки (держим запущенным)
 python manage.py runserver
 ```
+
+### Windows (PowerShell)
+
+```powershell
+cd C:\Users\USER\Documents\php-sem3-cw-django
+
+# 1. Чистая база и виртуальное окружение
+Remove-Item -Force db.sqlite3 -ErrorAction SilentlyContinue
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 2. Схема и демонстрационные данные
+python manage.py migrate
+python manage.py seed_demo
+
+# 3. Сервер разработки (держим запущенным)
+python manage.py runserver
+```
+
+> **Windows:** если `python` не найден, используйте лаунчер `py -3.12` (и `py -3.12 -m venv .venv`). Если PowerShell запрещает активацию скрипта, разрешите её только для текущего окна: `Set-ExecutionPolicy -Scope Process Bypass`. В `cmd.exe` вместо `Activate.ps1` — `.venv\Scripts\activate.bat`, а удаление базы — `del /f /q db.sqlite3`.
+>
+> `gunicorn` из `requirements.txt` нужен только для Docker-образа (Linux) и на Windows локально не запускается; для разработки используется `runserver`.
 
 `seed_demo` должен напечатать:
 
@@ -88,7 +113,9 @@ python manage.py runserver
 
 ### Сброс базы
 
-Локально (возвращает все id и счётчики к значениям из этого README):
+Полный сброс (возвращает все id и счётчики к значениям из этого README).
+
+Linux / macOS:
 
 ```bash
 rm -f db.sqlite3
@@ -96,7 +123,15 @@ python manage.py migrate
 python manage.py seed_demo
 ```
 
-Мягкий вариант (удаляет данные, оставляя файл базы):
+Windows (PowerShell):
+
+```powershell
+Remove-Item -Force db.sqlite3 -ErrorAction SilentlyContinue
+python manage.py migrate
+python manage.py seed_demo
+```
+
+Мягкий вариант (удаляет данные, оставляя файл базы) — одинаково на всех ОС:
 
 ```bash
 python manage.py flush --no-input
@@ -188,7 +223,7 @@ python manage.py check
 ```
 
 - `test forum` создаёт отдельную тестовую БД, накатывает миграции и удаляет её после прогона — рабочий `db.sqlite3` не трогается, `runserver` не нужен.
-- `pylint` проверяет каталоги `forum/` и `forum_project/`; сгенерированные миграции и `manage.py` исключены (`ignore = ["migrations", ".venv", "docs", "staticfiles"]`, `ignore-paths = ["manage.py"]` в `pyproject.toml`). Информационные сообщения `R0801` допустимы, сообщений уровня `E` нет. Запускайте pylint из активированного venv (или `.venv/bin/pylint ...`).
+- `pylint` проверяет каталоги `forum/` и `forum_project/`; сгенерированные миграции и `manage.py` исключены (`ignore = ["migrations", ".venv", "docs", "staticfiles"]`, `ignore-paths = ["manage.py"]` в `pyproject.toml`). Информационные сообщения `R0801` допустимы, сообщений уровня `E` нет. Запускайте pylint из активированного venv (или `.venv/bin/pylint ...` на Linux/macOS, `.venv\Scripts\pylint.exe ...` на Windows).
 - `check` — быстрая проверка настроек проекта без запуска сервера.
 
 ---
@@ -285,8 +320,9 @@ docker compose up --build                  # migrate + seed_demo выполня�
 | `405 Method Not Allowed` | Адрес есть, но метод запрещён: каталог тем read-only, POST/PUT/PATCH/DELETE недопустимы даже для вошедших. |
 | `400 Bad Request` | Вы вошли, но нарушили бизнес-правило: закрытая тема, пустой текст или текст длиннее 2000 символов. Смотрите ключ `topic` или `body` в ответе. |
 | Браузер требует CSRF, `curl` — нет | `curl -u` использует Basic-аутентификацию без сессионных cookie, поэтому CSRF-токен не нужен. В браузере через browsable API войдите через `/api-auth/login/` — DRF подставит токен автоматически; ручной POST из сессии без токена даёт `403 CSRF verification failed`. Не отключайте `CsrfViewMiddleware`. |
-| `Error: That port is already in use.` | Порт 8000 занят: остановите другой процесс (`lsof -i :8000 && kill <PID>`) либо запустите `python manage.py runserver 8001`. В Docker измените проброс на `"8001:8000"` в `docker-compose.yml` и выполните `docker compose up --build`. |
+| `Error: That port is already in use.` | Порт 8000 занят: остановите другой процесс либо запустите `python manage.py runserver 8001`. Найти и остановить процесс: Linux/macOS — `lsof -i :8000`, затем `kill <PID>`; Windows (PowerShell) — `Get-NetTCPConnection -LocalPort 8000 \| Select-Object OwningProcess`, затем `Stop-Process -Id <PID>` (или `netstat -ano \| findstr :8000` и `taskkill /PID <PID> /F`). В Docker измените проброс на `"8001:8000"` в `docker-compose.yml` и выполните `docker compose up --build`. |
 | Статика не отдаётся в Docker | Статика собирается на этапе сборки (`collectstatic`) и раздаётся WhiteNoise. Пересоберите образ: `docker compose build --no-cache` и `docker compose up --build`. Не запускайте контейнер с `DJANGO_DEBUG=0` без `DJANGO_ALLOWED_HOSTS`. |
 | Пустой результат (`count: 0`) | Это не ошибка: `200` с пустым `results` — норма для несовпадшего фильтра или поиска. Поиск идёт только по заголовку (`?search=Практика` вернёт 0); `since` сравнивает дату включительно; пустое значение `?category=` фильтр не применяет. |
-| Сбились id и счётчики | Сбросьте базу: `rm -f db.sqlite3`, `python manage.py migrate`, `python manage.py seed_demo` (или `python manage.py flush --no-input` + `seed_demo`). В Docker: `docker compose down -v` удаляет volume `forum_data`, следующий `docker compose up --build` снова выполнит `migrate` и `seed_demo`. Команда `docker compose down` без `-v` базу сохраняет. |
+| Сбились id и счётчики | Сбросьте базу (см. [Сброс базы](#сброс-базы)): удалите `db.sqlite3` (`rm -f db.sqlite3` в Linux/macOS, `Remove-Item -Force db.sqlite3` в PowerShell), затем `python manage.py migrate` и `python manage.py seed_demo` (или `python manage.py flush --no-input` + `seed_demo`). В Docker: `docker compose down -v` удаляет volume `forum_data`, следующий `docker compose up --build` снова выполнит `migrate` и `seed_demo`. Команда `docker compose down` без `-v` базу сохраняет. |
+| Кракозябры в консоли Windows | Терминал не в UTF-8: выполните `chcp 65001` и `$env:PYTHONUTF8=1` (PowerShell) или `set PYTHONUTF8=1` (cmd.exe); удобнее Windows Terminal. На данные в базе это не влияет. |
 | pylint не проходит порог | Запускайте его из активированного venv и только на `forum forum_project`: сгенерированные миграции и `manage.py` исключены в `pyproject.toml`. Не «поднимайте» оценку массовым `disable=R,C,W`. |

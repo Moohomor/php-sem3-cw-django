@@ -7,6 +7,8 @@
 
 ## 1. Команда и результат
 
+Linux / macOS:
+
 ```bash
 # активируем venv (из корня репозитория)
 source .venv/bin/activate
@@ -15,7 +17,19 @@ source .venv/bin/activate
 pylint forum forum_project --fail-under=9
 ```
 
-Эквивалентно без активации: `.venv/bin/pylint forum forum_project --fail-under=9`.
+Windows (PowerShell):
+
+```powershell
+# активируем venv (из корня репозитория)
+.venv\Scripts\Activate.ps1
+
+# запуск проверки
+pylint forum forum_project --fail-under=9
+```
+
+Эквивалентно без активации: `.venv/bin/pylint forum forum_project --fail-under=9`
+(Linux/macOS) или `.venv\Scripts\pylint.exe forum forum_project --fail-under=9`
+(Windows).
 
 Финальная строка вывода:
 
@@ -133,10 +147,19 @@ max-positional-arguments = 7
 ## 5. Воспроизведение и ожидаемый результат
 
 ```bash
-cd /home/user/php-sem3-cw-django
+# из корня репозитория; Linux/macOS
 source .venv/bin/activate
 pylint forum forum_project --fail-under=9
-echo $?   # 0
+echo $?
+# ➜ 0
+```
+
+```powershell
+# из корня репозитория; Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+pylint forum forum_project --fail-under=9
+$LASTEXITCODE
+# ➜ 0
 ```
 
 Ожидаемо:

@@ -14,33 +14,64 @@
 
 ## 2. Локальный запуск
 
+Все команды выполняются из корня репозитория (каталог, где лежит
+`manage.py`). После активации venv команды `python`, `pip` и `pylint`
+одинаковы на всех ОС.
+
+### Linux / macOS
+
 ```bash
 # 1. виртуальное окружение
-python3.12 -m venv .venv
-.venv/bin/pip install --upgrade pip
-.venv/bin/pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
 
 # 2. схема БД и демо-данные
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_demo
+python manage.py migrate
+python manage.py seed_demo
 
 # 3. сервер разработки
-.venv/bin/python manage.py runserver
+python manage.py runserver
 ```
+
+### Windows (PowerShell)
+
+```powershell
+# 1. виртуальное окружение
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 2. схема БД и демо-данные
+python manage.py migrate
+python manage.py seed_demo
+
+# 3. сервер разработки
+python manage.py runserver
+```
+
+> В `cmd.exe` активация: `.venv\Scripts\activate.bat`. Если PowerShell
+> запрещает запуск скрипта, разрешите его для текущего окна:
+> `Set-ExecutionPolicy -Scope Process Bypass`. Без активации используйте
+> `.venv/bin/python` (Linux/macOS) или `.venv\Scripts\python.exe` (Windows).
+> `gunicorn` из `requirements.txt` предназначен только для Docker (Linux) и
+> на Windows локально не запускается.
 
 Открыть: `http://127.0.0.1:8000/`.
 
-Другой порт (если 8000 занят):
+Другой порт (если 8000 занят) — одинаково после активации:
 
 ```bash
-.venv/bin/python manage.py runserver 8001
+python manage.py runserver 8001
 ```
 
 ### Проверки качества
 
 ```bash
-.venv/bin/python manage.py test     # 191 тест
-.venv/bin/pylint forum forum_project manage.py  # оценка (см. 12-lint.md)
+python manage.py test     # 191 тест
+pylint forum forum_project manage.py  # оценка (см. 12-lint.md)
 ```
 
 ## 3. Запуск в Docker
@@ -101,19 +132,27 @@ docker compose exec web python manage.py test
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` | `*` | разрешённые Host |
 | `DJANGO_DB_PATH` | `BASE_DIR/db.sqlite3` | `/app/data/db.sqlite3` | путь к SQLite |
 
-Пример локального запуска с переопределением:
+Пример локального запуска с переопределением.
+
+Linux / macOS:
 
 ```bash
 DJANGO_DEBUG=0 DJANGO_ALLOWED_HOSTS=example.com \
 DJANGO_DB_PATH=/tmp/forum.sqlite3 \
-.venv/bin/python manage.py runserver
+python manage.py runserver
+```
+
+Windows (PowerShell):
+
+```powershell
+$env:DJANGO_DEBUG="0"; $env:DJANGO_ALLOWED_HOSTS="example.com"
+$env:DJANGO_DB_PATH="$env:TEMP\forum.sqlite3"
+python manage.py runserver
 ```
 
 ## 5. Демо-пользователи и данные
 
 Создаются командой `seed_demo`:
-
-| По��ьзователи:
 
 | Логин | Пароль | Роль |
 |-------|--------|------|
@@ -130,17 +169,30 @@ DJANGO_DB_PATH=/tmp/forum.sqlite3 \
 
 ## 6. Чистая база с нуля
 
-Локально:
+Сначала активируйте venv (см. раздел 2). Linux / macOS:
 
 ```bash
 # Вариант 1: удалить файл и пересоздать
 rm -f db.sqlite3
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_demo
+python manage.py migrate
+python manage.py seed_demo
 
 # Вариант 2: удалить только данные приложения (без удаления файла)
-.venv/bin/python manage.py flush --no-input
-.venv/bin/python manage.py seed_demo
+python manage.py flush --no-input
+python manage.py seed_demo
+```
+
+Windows (PowerShell):
+
+```powershell
+# Вариант 1: удалить файл и пересоздать
+Remove-Item -Force db.sqlite3 -ErrorAction SilentlyContinue
+python manage.py migrate
+python manage.py seed_demo
+
+# Вариант 2: удалить только данные приложения (без удаления файла)
+python manage.py flush --no-input
+python manage.py seed_demo
 ```
 
 > `flush` удаляет **все** данные, включая суперпользователя, и
@@ -161,23 +213,36 @@ docker compose up --build   # migrate + seed_demo выполнятся зано�
 Error: That port is already in use.
 ```
 
-Решения:
+Решения. Просто занять другой порт (одинаково на всех ОС):
 
 ```bash
-.venv/bin/python manage.py runserver 8001
-# или найти и остановить процесс
-lsof -i :8000       # macOS/Linux
+python manage.py runserver 8001
+```
+
+Или найти и остановить процесс, занявший порт.
+
+Linux / macOS:
+
+```bash
+lsof -i :8000
 kill <PID>
 ```
 
-Для Docker — поменять映射 в `docker-compose.yml`
+Windows (PowerShell):
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 | Select-Object OwningProcess
+Stop-Process -Id <PID>
+```
+
+Для Docker — поменять проброс портов в `docker-compose.yml`
 (`"8001:8000"`) и `docker compose up`.
 
 ### Статика не грузится (админка без CSS)
 
 - Локально при `DEBUG=True` статику раздаёт сам `runserver`.
 - Если `DEBUG=0` локально — выполните
-  `.venv/bin/python manage.py collectstatic --noinput`.
+  `python manage.py collectstatic --noinput` (после активации venv).
 - В Docker статика уже собрана в образе (`/app/staticfiles`) и раздаётся
   WhiteNoise; если её нет, пересоберите образ:
   `docker compose build --no-cache`.

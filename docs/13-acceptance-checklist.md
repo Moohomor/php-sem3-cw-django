@@ -17,29 +17,49 @@
 
 ## Шаг 0. Чистая база и запуск (делается один раз перед всеми проверками)
 
-Рабочая директория — корень репозитория. Сначала приведём состояние «как после
-чистой копики репозитория»: никаких локальных правок и старой базы.
+Рабочая директория — корень репозитория (каталог, где лежит `manage.py`). Сначала приведём состояние «как после чистой копики репозитория»: никаких локальных правок и старой базы.
+
+Linux / macOS:
 
 ```bash
-cd /home/user/php-sem3-cw-django
+cd ~/php-sem3-cw-django
 
 # 1. Виртуальное окружение и зависимости
-python3.12 -m venv .venv
-.venv/bin/pip install --upgrade pip
-.venv/bin/pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
 
 # 2. Чистая база: схема + демо-данные
 rm -f db.sqlite3
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_demo
+python manage.py migrate
+python manage.py seed_demo
 
 # 3. Сервер (держим запущенным в этом терминале)
-.venv/bin/python manage.py runserver
+python manage.py runserver
 ```
 
-> Если venv активирован командой `source .venv/bin/activate`, вместо
-> `.venv/bin/python` можно писать просто `python`: `python manage.py migrate`.
-> Все команды в таблицах ниже используют `.venv/bin/python` — они работают в любом случае.
+Windows (PowerShell):
+
+```powershell
+cd C:\Users\USER\Documents\php-sem3-cw-django
+
+# 1. Виртуальное окружение и зависимости
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 2. Чистая база: схема + демо-данные
+Remove-Item -Force db.sqlite3 -ErrorAction SilentlyContinue
+python manage.py migrate
+python manage.py seed_demo
+
+# 3. Сервер (держим запущенным в этом терминале)
+python manage.py runserver
+```
+
+> В таблицах ниже команды записаны как `.venv/bin/python` (вызов без активации venv). В Windows это `.venv\Scripts\python.exe`, а после активации venv в любой ОС можно писать просто `python`: `python manage.py migrate`.
 
 `seed_demo` должен напечатать:
 
@@ -90,8 +110,10 @@ rm -f db.sqlite3
 | Демо-данные | `.venv/bin/python manage.py seed_demo` | 3 пользователя, 3 категории, 12 тем, 4 сообщения | `forum/management/commands/seed_demo.py` |
 
 **Частая ошибка:** запускать `seed_demo` до `migrate` или забыть
-`rm -f db.sqlite3` — тогда в базе останутся старые/id-номера не те. Если в
-`showmigrations` нет `[X]`, миграции не применены.
+удалить старую базу (`rm -f db.sqlite3` в Linux/macOS,
+`Remove-Item -Force db.sqlite3` в PowerShell) — тогда в базе останутся
+старые данные и id будут другие. Если в `showmigrations` нет `[X]`,
+миграции не применены.
 
 ### 1.2. Каталог доступен без входа
 
@@ -487,13 +509,22 @@ post_body_not_blank` в БД (`forum/tests/test_models.py::test_check_constraint
 ## 15. Статический анализ pylint
 
 ```bash
-cd /home/user/php-sem3-cw-django
+# из корня репозитория; Linux/macOS
 source .venv/bin/activate
 pylint forum forum_project --fail-under=9
 echo $?   # ➜ 0
 ```
 
-Эквивалент без активации: `.venv/bin/pylint forum forum_project --fail-under=9`.
+```powershell
+# из корня репозитория; Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+pylint forum forum_project --fail-under=9
+$LASTEXITCODE   # ➜ 0
+```
+
+Эквивалент без активации: `.venv/bin/pylint forum forum_project --fail-under=9`
+(Linux/macOS) или `.venv\Scripts\pylint.exe forum forum_project --fail-under=9`
+(Windows).
 
 Ожидаемые признаки успеха:
 

@@ -15,9 +15,10 @@
 Файлы собраны скриптом [`../generate_assets.py`](../generate_assets.py):
 
 ```bash
-.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_demo
-.venv/bin/python docs/generate_assets.py
+# из корня репозитория, с активированным venv
+python manage.py migrate
+python manage.py seed_demo
+python docs/generate_assets.py
 ```
 
 Скрипт вызывает `TopicExportResource.export(...)` и

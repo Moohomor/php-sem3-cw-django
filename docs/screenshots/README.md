@@ -19,8 +19,21 @@
 
 ## Как повторить
 
+Из корня репозитория с активированным venv.
+
+Linux / macOS:
+
 ```bash
 rm -f db.sqlite3
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver
+```
+
+Windows (PowerShell):
+
+```powershell
+Remove-Item -Force db.sqlite3 -ErrorAction SilentlyContinue
 python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver

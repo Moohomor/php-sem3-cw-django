@@ -68,8 +68,16 @@ class TopicAdmin(ExportMixin, SimpleHistoryAdmin):
 
     @admin.display(description="Сообщений", ordering="posts_total")
     def posts_count(self, obj):
-        """Возвращает количество сообщений в теме."""
-        return getattr(obj, "posts_total", obj.posts.count())
+        """Возвращает количество сообщений в теме.
+
+        В списке тем queryset уже содержит аннотацию ``posts_total``, поэтому
+        обращение к ней не порождает дополнительный запрос. Запасной вариант
+        через ``posts.count()`` нужен только там, где аннотации нет.
+        """
+        posts_total = getattr(obj, "posts_total", None)
+        if posts_total is not None:
+            return posts_total
+        return obj.posts.count()
 
     @admin.action(description="Скачать XLSX: все темы")
     def export_all_topics_xlsx(self, request, _queryset):

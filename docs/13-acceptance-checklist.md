@@ -497,12 +497,20 @@ post_body_not_blank` в БД (`forum/tests/test_models.py::test_check_constraint
 [examples/README.md](examples/README.md#колонки).
 
 **Где в коде:** `forum/resources.py` (`TopicExportResource`), `forum/admin.py`
-(действия экспорта), [07-export.md, §4](07-export.md#4-два-сценария-сотрудника).
+(`TopicAdmin.get_export_queryset` для встроенной страницы и действия
+экспорта), [07-export.md, §4](07-export.md#4-два-сценария-сотрудника).
 
 **Частая ошибка:** сравнивать дату из XLSX с датой из seed напрямую — в файле
 сдвиг −3 ч (UTC). Ожидать `True/False` вместо `Да/Нет` и `Прошла/Ожидает`.
-На встроенной странице `/admin/forum/topic/export/` `scope` читается из
-`request.GET["scope"]`, а не из атрибута действия.
+На встроенной странице `/admin/forum/topic/export/?scope=pinned` `scope`
+читается из `request.GET.get("scope")` методом
+`TopicAdmin.get_export_queryset()`, который перед вызовом `ExportMixin`
+временно убирает `scope` из GET (иначе `ChangeList` вернёт 500) и затем
+фильтрует `pinned=True`. Проверка: GET этого адреса — 200 (форма), после
+её отправки скачивается XLSX с 4 закреплёнными темами (id 1, 3, 7, 11;
+в порядке заголовков списка). Добавлять `?scope=pinned` к обычному списку
+`/admin/forum/topic/` нельзя — там `scope` не фильтр и Django ответит
+редиректом `?e=1`.
 
 ---
 

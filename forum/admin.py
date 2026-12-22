@@ -66,6 +66,34 @@ class TopicAdmin(ExportMixin, SimpleHistoryAdmin):
             posts_total=Count("posts")
         )
 
+    def get_export_queryset(self, request):
+        """Возвращает queryset для встроенной страницы экспорта.
+
+        Параметр ``scope`` (``pinned``/``all``) — собственный параметр
+        экспорта, а не фильтр списка тем. Без специальной обработки
+        ``ChangeList`` из ``ExportMixin`` принял бы его за поле модели
+        ``Topic`` и бросил ``IncorrectLookupParameters`` (ошибка 500 на
+        странице ``/export/?scope=pinned``). Поэтому ``scope`` временно
+        убирается из ``request.GET`` на время построения queryset через
+        ``ExportMixin``, после чего здесь отбираются закреплённые темы.
+        """
+        scope = getattr(request, "export_scope", None)
+        if scope is None:
+            scope = request.GET.get("scope")
+        if scope is None:
+            return super().get_export_queryset(request)
+        original_get = request.GET
+        cleaned_get = original_get.copy()
+        cleaned_get.pop("scope", None)
+        request.GET = cleaned_get
+        try:
+            queryset = super().get_export_queryset(request)
+        finally:
+            request.GET = original_get
+        if scope == "pinned":
+            queryset = queryset.filter(pinned=True)
+        return queryset
+
     @admin.display(description="Сообщений", ordering="posts_total")
     def posts_count(self, obj):
         """Возвращает количество сообщений в теме.

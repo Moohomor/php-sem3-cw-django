@@ -67,9 +67,20 @@ def get_export_queryset(self, request):
 - базовый набор — все темы, `select_related("category")` (без N+1) и
   `order_by("id")` (стабильный порядок);
 - `scope` берётся сначала из свойства `request.export_scope` (его
-  выставляет действие админки), затем из `request.GET["scope"]`
-  (для встроенной страницы export);
+  выставляет действие админки), затем из `request.GET.get("scope")`;
 - `scope == "pinned"` → только закреплённые.
+
+Этот метод ресурса вызывают собственные действия админки
+(`export_all_topics_xlsx` / `export_pinned_topics_xlsx` в
+[`forum/admin.py`](../forum/admin.py)). Встроенная страница
+`/admin/forum/topic/export/` идёт другим путём: библиотека сама вызывает
+одноимённый метод уже у `TopicAdmin`, поэтому там `scope` обрабатывает
+`TopicAdmin.get_export_queryset()`. Он временно убирает `scope` из
+`request.GET` до вызова `ExportMixin` (иначе `ChangeList` принял бы его за
+фильтр по полю `Topic.scope` и вернул 500), а затем при
+`scope == "pinned"` добавляет `filter(pinned=True)` к queryset списка.
+Поэтому `?scope=pinned` работает только на адресе `/export/`, а на списке
+`/admin/forum/topic/?scope=pinned` Django ответит редиректом `?e=1`.
 
 ### 3.2 `dehydrate_category_name` — название вместо id
 
@@ -145,7 +156,11 @@ def dehydrate_moderated_label(self, topic):
 
 Дополнительно встроенная страница: `/admin/forum/topic/export/` — форма
 экспорта `django-import-export` (можно выбрать формат XLSX и нажать
-Export).
+Export). Сценарий B через неё: `/admin/forum/topic/export/?scope=pinned`
+— после отправки формы скачивается XLSX с 4 закреплёнными темами
+(набор тот же, что у действия, но порядок строк по заголовку, как в
+списке админки). Без `scope` та же страница выгружает все темы с учётом
+фильтров списка.
 
 ### Что происходит в коде действия
 
